@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="pl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Od Organonu przez Calculemus! do maszyny uniwersalnej — Arystoteles, Leibniz i Turing</title>
+
+  <!-- Google Fonts: Cormorant Garamond (szeryfowy akademicki), Plus Jakarta Sans (bezszeryfowy), JetBrains Mono (stałoszerokościowy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: 'var(--bg-paper)',
+            surface: 'var(--bg-surface)',
+            ink: 'var(--text-ink)',
+            muted: 'var(--text-muted)',
+            hairline: 'var(--border-hairline)',
+            accent: 'var(--color-accent)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-surface: #F2EFE9;
+      --text-ink: #18181B;
+      --text-muted: #52525B;
+      --border-hairline: #E2DDD5;
+      --color-accent: #C84B31;
+    }
+
+    html.dark {
+      --bg-paper: #121212;
+      --bg-surface: #1C1C1F;
+      --text-ink: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --border-hairline: #2E2E33;
+      --color-accent: #E06D53;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    #presentation-viewport {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    @media (min-width: 1024px) {
+      #presentation-viewport {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    /* Pojedynczy slajd */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pasek postępu u góry ekranu */
+    #top-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--border-hairline);
+      z-index: 60;
+    }
+
+    #top-progress-bar {
+      height: 100%;
+      background-color: var(--color-accent);
+      width: 9.09%;
+      transition: width 0.3s ease;
+    }
+
+    ::selection {
+      background-color: rgba(200, 75, 49, 0.18);
+      color: var(--text-ink);
+    }
+
+    /* Styl dla głowicy Maszyny Turinga */
+    .tape-cell {
+      transition: all 0.25s ease;
+    }
+    .tape-cell.active-cell {
+      border-color: var(--color-accent);
+      background-color: rgba(200, 75, 49, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Styl przygotowany do eksportu / druku PDF (każdy slajd jako osobna strona A4 poziomo) */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: #FAF8F5 !important;
+        color: #18181B !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+
+      #top-progress-track,
+      #bottom-hud,
+      #drawer-overlay,
+      #grid-modal,
+      .no-print {
+        display: none !important;
+      }
+
+      #presentation-viewport {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        padding: 2.2rem 3.5rem !important;
+        overflow: hidden !important;
+      }
+
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink">
+
+  <!-- Pasek postępu na samej górze -->
+  <div id="top-progress-track" aria-hidden="true">
+    <div id="top-progress-bar"></div>
+  </div>
+
+  <!-- GŁÓWNY KONTENER PREZENTACJI -->
+  <main id="presentation-viewport">
+
+    <!-- =====================================================================
+         SLAJD 01: SLAJD TYTUŁOWY
+    ====================================================================== -->
+    <section class="slide active px-6 pt-8 pb-24 md:px-16 md:pt-12 md:pb-24" data-title="Od Organonu przez Calculemus! do maszyny uniwersalnej">
+      <header class="flex items-center justify-between border-b border-hairline pb-4 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>01 / 11 — Slajd tytułowy</span>
+        <span>Filozofia umysłu · Logika · Historia sztucznej inteligencji</span>
+      </header>
+
+      <div class="my-auto py-8 md:py-12 max-w-5xl">
+        <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-accent mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+          <span>Wykład akademicki</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] tracking-tight text-ink mb-8">
+          Od <span class="italic font-normal">Organonu</span> przez <span class="italic text-accent">Calculemus!</span> do maszyny uniwersalnej
+        </h1>
+
+        <div class="w-24 h-[1.5px] bg-accent mb-8"></div>
+
+        <p class="font-sans text-xl sm:text-2xl md:text-3xl font-light text-muted leading-relaxed max-w-4xl">
+          Arystoteles, Leibniz i Turing u filozoficznych źródeł sztucznej inteligencji.
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-hairline inline-flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">Autor prezentacji:</span>
+          <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">mgr inż. Hubert Zembrowski</span>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0">
+          <div class="sm:pr-8 sm:border-r border-hairline">
+            <span class="font-mono text-xs text-accent font-medium block mb-1">IV w. p.n.e. · Stagira / Ateny</span>
+            <span class="font-serif text-xl font-semibold text-ink block">Arystoteles</span>
+            <span class="font-sans text-xs text-muted">Sylogistyka i analiza środki-cele (Organon)</span>
+          </div>
+          <div class="sm:px-8 sm:border-r border-hairline">
+            <span class="font-mono text-xs text-accent font-medium block mb-1">XVII / XVIII w. · Lipsk / Hanower</span>
+            <span class="font-serif text-xl font-semibold text-ink block">Gottfried Wilhelm Leibniz</span>
+            <span class="font-sans text-xs text-muted">Alfabet myśli, Calculemus! i problem młyna</span>
+          </div>
+          <div class="sm:pl-8">
+            <span class="font-mono text-xs text-accent font-medium block mb-1">XX w. · Cambridge / Manchester</span>
+            <span class="font-serif text-xl font-semibold text-ink block">Alan Turing</span>
+            <span class="font-sans text-xs text-muted">Maszyna uniwersalna i Gra w naśladowanie</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 02: PYTANIE PRZEWODNIE
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-12 md:pb-24" data-title="Pytanie przewodnie">
+      <header class="flex items-center justify-between border-b border-hairline pb-4 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>02 / 11 — Pytanie przewodnie</span>
+        <span>Oś problemowa prezentacji</span>
+      </header>
+
+      <div class="my-auto py-12 flex flex-col justify-center">
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-accent mb-6">
+          Pytanie przewodnie
+        </p>
+
+        <blockquote class="border-l-2 border-accent pl-6 sm:pl-10 py-4 max-w-5xl">
+          <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.12]">
+            Czy rozumowanie można sprowadzić do obliczania?
+          </h2>
+        </blockquote>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl pt-8 border-t border-hairline">
+          <div>
+            <span class="font-mono text-xs text-accent block mb-1">01 · Struktura</span>
+            <p class="text-sm text-muted leading-relaxed">
+              Czy poprawność myśli zależy wyłącznie od formalnego schematu niezależnego od treści?
+            </p>
+          </div>
+          <div>
+            <span class="font-mono text-xs text-accent block mb-1">02 · Rachunek</span>
+            <p class="text-sm text-muted leading-relaxed">
+              Czy pojęcia można rozłożyć na symbole pierwotne i operować nimi jak liczbami?
+            </p>
+          </div>
+          <div>
+            <span class="font-mono text-xs text-accent block mb-1">03 · Maszyna i znaczenie</span>
+            <p class="text-sm text-muted leading-relaxed">
+              Czy mechaniczne wykonanie algorytmu wystarcza do wyłonienia się rozumienia?
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-4 flex justify-between items-center text-xs font-mono text-muted">
+        <span>2300 lat debaty filozoficznej: od sylogizmu do modeli LLM</span>
+        <span>Slajd 02 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 03: ARYSTOTELES (SYLOGIZM)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Arystoteles (Sylogizm)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>03 / 11 — Arystoteles (Sylogizm)</span>
+        <span>Analityki pierwsze · Tryb Barbara (a - a - a)</span>
+      </header>
+
+      <div class="my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Lewa kolumna: Pełna treść konspektu z układem Arystotelesa (A - najszersze, B - średnie, C - najwęższe) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-block font-mono text-xs uppercase tracking-widest text-accent">
+            I. Narodziny logiki formalnej
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Arystoteles <span class="italic font-normal text-muted">(Sylogizm)</span>
+          </h2>
+
+          <ul class="space-y-3.5 text-sm sm:text-base leading-relaxed text-ink pt-2">
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">01</span>
+              <span>
+                Arystoteles wprowadził zmienne w <em class="font-serif text-lg">Analitykach pierwszych</em>: <strong class="font-semibold">Jeśli A orzeka się o każdym B, a B o każdym C, to z konieczności A orzeka się o każdym C</strong> (gdzie <span class="font-mono text-xs">A</span> to pojęcie najszersze, <span class="font-mono text-xs">B</span> średnie, a <span class="font-mono text-xs">C</span> najwęższe).
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">02</span>
+              <span>
+                Powyższy schemat to pierwszy tryb pierwszej figury, nazwany mnemotechnicznie <strong class="font-semibold text-accent">Barbara</strong> (trzy zdania ogólnotwierdzące: <code class="font-mono text-xs bg-surface px-1.5 py-0.5 rounded">a - a - a</code>).
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">03</span>
+              <span class="font-serif italic text-lg sm:text-xl">
+                „Każdy człowiek jest śmiertelny. Każdy Grek jest człowiekiem. Zatem: Każdy Grek jest śmiertelny.”
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">04</span>
+              <span>
+                Poprawność tego wnioskowania wynika z jego formy logicznej: nie trzeba wiedzieć, kim są Grecy, aby rozpoznać, że przy prawdziwych przesłankach wniosek wynika z nich poprawnie.
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline">
+              <span class="font-mono text-xs text-accent shrink-0">05</span>
+              <span class="bg-surface p-3 rounded border-l-2 border-accent block w-full">
+                <strong class="font-semibold text-accent uppercase font-mono text-xs block mb-1">Znaczenie dla AI:</strong>
+                poprawność schematu można badać niezależnie od tego, do jakich konkretnych obiektów odnoszą się terminy.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Prawa kolumna: Interaktywny moduł podstawiania terminów A (większy), B (średni), C (mniejszy) -->
+        <div class="lg:col-span-5 bg-surface border border-hairline p-5 sm:p-6 rounded">
+          <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent font-medium">
+              Interaktywny schemat: Forma vs Treść
+            </span>
+            <span class="font-mono text-[11px] text-muted">C ⊂ B ⊂ A</span>
+          </div>
+
+          <p class="text-xs text-muted mb-3">
+            Podmień terminy <strong class="font-mono text-ink">A (większy), B (średni), C (mniejszy)</strong>, aby zobaczyć niezależność formy logicznej od treści:
+          </p>
+
+          <!-- Przyciski wyboru podstawienia -->
+          <div class="grid grid-cols-3 gap-1.5 mb-4" role="group" aria-label="Wybór podstawienia terminów w sylogizmie">
+            <button
+              type="button"
+              onclick="updateSyllogism(0)"
+              id="syl-btn-0"
+              class="syl-btn px-2.5 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition"
+            >
+              1. Grek / człowiek
+            </button>
+            <button
+              type="button"
+              onclick="updateSyllogism(1)"
+              id="syl-btn-1"
+              class="syl-btn px-2.5 py-2 text-xs font-mono border border-hairline bg-paper text-ink hover:border-accent rounded transition"
+            >
+              2. Ateńczyk / Grek
+            </button>
+            <button
+              type="button"
+              onclick="updateSyllogism(2)"
+              id="syl-btn-2"
+              class="syl-btn px-2.5 py-2 text-xs font-mono border border-hairline bg-paper text-ink hover:border-accent rounded transition"
+            >
+              3. Tryb Barbara
+            </button>
+          </div>
+
+          <!-- Wyświetlacz zmiennych (A najszerszy -> B średni -> C najwęższy) -->
+          <div class="grid grid-cols-3 gap-2 mb-4 font-mono text-xs">
+            <div class="bg-paper border border-hairline p-2 rounded">
+              <span class="text-muted block text-[10px]">A (większy)</span>
+              <span id="syl-var-a" class="font-semibold text-ink">śmiertelny</span>
+            </div>
+            <div class="bg-paper border border-hairline p-2 rounded">
+              <span class="text-muted block text-[10px]">B (średni)</span>
+              <span id="syl-var-b" class="font-semibold text-ink">człowiek</span>
+            </div>
+            <div class="bg-paper border border-hairline p-2 rounded">
+              <span class="text-muted block text-[10px]">C (mniejszy)</span>
+              <span id="syl-var-c" class="font-semibold text-accent">Grek</span>
+            </div>
+          </div>
+
+          <!-- Wnioskowanie -->
+          <div class="bg-paper border border-hairline p-4 rounded space-y-2.5 font-serif text-lg">
+            <div class="flex justify-between items-baseline gap-2">
+              <span class="font-mono text-[11px] text-muted uppercase shrink-0">Przesłanka 1 (B ⊂ A)</span>
+              <span id="syl-prem-1" class="text-right">Każdy <strong>człowiek</strong> jest <strong>śmiertelny</strong>.</span>
+            </div>
+            <div class="flex justify-between items-baseline gap-2">
+              <span class="font-mono text-[11px] text-muted uppercase shrink-0">Przesłanka 2 (C ⊂ B)</span>
+              <span id="syl-prem-2" class="text-right">Każdy <strong class="text-accent">Grek</strong> jest <strong>człowiekiem</strong>.</span>
+            </div>
+            <div class="border-t border-hairline my-2"></div>
+            <div class="flex justify-between items-baseline gap-2 font-semibold">
+              <span class="font-mono text-[11px] text-accent uppercase shrink-0">Wniosek ∴ (C ⊂ A)</span>
+              <span id="syl-conc" class="text-right">Zatem: Każdy <strong class="text-accent">Grek</strong> jest <strong>śmiertelny</strong>.</span>
+            </div>
+          </div>
+
+          <!-- Wizualizacja zawierania zakresów pojęć: C w B, B w A -->
+          <div class="mt-3 px-3 py-2 bg-paper border border-hairline rounded flex items-center justify-between text-[11px] font-mono">
+            <span class="text-muted">Zakresy pojęć:</span>
+            <span id="syl-scope-diagram" class="text-ink font-medium">
+              [A: śmiertelny ⊃ [B: człowiek ⊃ <strong class="text-accent">[C: Grek]</strong>]]
+            </span>
+          </div>
+
+          <p id="syl-note" class="mt-3 text-xs font-mono text-muted leading-relaxed">
+            Nawet nie wiedząc, kim są Grecy, wiemy, że wniosek wynika niezawodnie z formy.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Arystoteles, Analityki pierwsze (Organon)</span>
+        <span>Slajd 03 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 04: ARYSTOTELES (ANALIZA ŚRODKI-CELE)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Arystoteles (Analiza środki-cele)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>04 / 11 — Arystoteles (Analiza środki-cele)</span>
+        <span>Etyka nikomachejska, 1112b</span>
+      </header>
+
+      <div class="my-auto py-4 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+            I. Architektura rozwiązywania problemów
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Arystoteles <span class="italic font-normal text-muted">(Analiza środki-cele)</span>
+          </h2>
+        </div>
+
+        <!-- Pełny cytat z Etyki nikomachejskiej -->
+        <blockquote class="bg-surface border-l-2 border-accent p-5 sm:p-6 rounded-r">
+          <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-ink leading-relaxed">
+            „Nie zastanawiamy się nad celami, lecz nad środkami prowadzącymi do celów. [...] Zakładając jakiś cel, rozważamy, jak i jakimi środkami można go osiągnąć; jeśli wydaje się, że można go osiągnąć wieloma środkami, badamy, jakim sposobem osiągnie się go najłatwiej i najlepiej; jeśli zaś tylko jednym, to jak za pomocą tego środka cel ów zostanie osiągnięty, a ten znów za pomocą jakiego innego, aż dojdziemy do pierwszej przyczyny, która w porządku odkrywania jest ostatnia”
+          </p>
+          <footer class="font-mono text-xs text-muted mt-3">
+            — Arystoteles, <span class="italic">Etyka nikomachejska</span>, 1112b
+          </footer>
+        </blockquote>
+
+        <!-- Komentarz z konspektu + Diagram wektorowy -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
+          <div class="lg:col-span-5 space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
+              Od etyki praktycznej do algorytmów AI
+            </h3>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Arystoteles opisuje rozważanie prowadzące od założonego celu do możliwych sposobów jego osiągnięcia. Przypomina to późniejszą analizę środków i celów, zastosowaną m.in. w jednym z pierwszych programów AI – <strong class="font-semibold text-accent">General Problem Solver (GPS, 1957)</strong>.
+            </p>
+          </div>
+
+          <!-- Minimalistyczny schemat wektorowy regresji cel -> środki -> pierwsza przyczyna -->
+          <div class="lg:col-span-7 bg-surface border border-hairline p-4 sm:p-5 rounded">
+            <div class="mb-3 text-[11px] font-mono text-muted uppercase tracking-wider">
+              <span>Porządek odkrywania / analizy (wstecz od założonego celu do pierwszej przyczyny)</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+              <!-- Krok 1: Cel końcowy -->
+              <div class="bg-paper border border-accent/60 p-3.5 rounded flex flex-col justify-between relative">
+                <span class="font-mono text-[10px] uppercase text-accent">1. Punkt wyjścia namysłu</span>
+                <div class="my-2">
+                  <div class="font-serif text-lg font-semibold text-ink">Założony Cel (G)</div>
+                  <div class="text-xs text-muted mt-0.5">Stan docelowy problemu</div>
+                </div>
+                <div class="font-mono text-[11px] text-accent">Wybór najlepszego środka →</div>
+              </div>
+
+              <!-- Krok 2: Środki pośrednie -->
+              <div class="bg-paper border border-hairline p-3.5 rounded flex flex-col justify-between">
+                <span class="font-mono text-[10px] uppercase text-muted">2. Regresja podcelów</span>
+                <div class="my-2">
+                  <div class="font-serif text-lg font-semibold text-ink">Środki pośrednie (M₁, M₂)</div>
+                  <div class="text-xs text-muted mt-0.5">Redukcja różnicy stanów</div>
+                </div>
+                <div class="font-mono text-[11px] text-muted">„za pomocą jakiego innego” →</div>
+              </div>
+
+              <!-- Krok 3: Pierwsza przyczyna -->
+              <div class="bg-paper border border-hairline p-3.5 rounded flex flex-col justify-between">
+                <span class="font-mono text-[10px] uppercase text-muted">3. Ostatnia w odkrywaniu</span>
+                <div class="my-2">
+                  <div class="font-serif text-lg font-semibold text-ink">Pierwsza przyczyna (A₀)</div>
+                  <div class="text-xs text-muted mt-0.5">Bezpośredni krok wykonawczy</div>
+                </div>
+                <div class="font-mono text-[11px] text-accent">← Pierwsza w działaniu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Analiza środki-cele (Means-Ends Analysis) u Arystotelesa i w pierwszych programach AI</span>
+        <span>Slajd 04 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 05: GOTTFRIED WILHELM LEIBNIZ (ALFABET MYŚLI)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Gottfried Wilhelm Leibniz (Alfabet Myśli)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>05 / 11 — Gottfried Wilhelm Leibniz (Alfabet Myśli)</span>
+        <span>De Arte Combinatoria (1666)</span>
+      </header>
+
+      <div class="my-auto py-6">
+        <div class="mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-2">
+            II. Symboliczna reprezentacja wiedzy
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Gottfried Wilhelm Leibniz <span class="italic font-normal text-muted">(Alfabet Myśli)</span>
+          </h2>
+        </div>
+
+        <!-- Trzy punkty konspektu jako precyzyjne karty redakcyjne -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <article class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-3">
+                <span>01 · JĘZYK UNIWERSALNY</span>
+                <span>1666</span>
+              </div>
+              <h3 class="font-serif italic text-2xl font-semibold text-ink mb-3">
+                Characteristica universalis
+              </h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Koncepcja <em class="font-serif text-lg">characteristica universalis</em> (<em class="font-serif text-lg">De Arte Combinatoria</em>, 1666) – uniwersalnego, jednoznacznego języka symbolicznego.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-xs text-muted">
+              Jednoznaczna notacja dla wszystkich dziedzin nauki
+            </div>
+          </article>
+
+          <article class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-3">
+                <span>02 · ATOMIZM POJĘCIOWY</span>
+                <span>PRIMITIVA</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+                „Atomy myśli”
+              </h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Rozłożenie wszystkich złożonych pojęć filozoficznych i naukowych na proste <strong class="font-semibold">„pojęcia pierwotne” (atomy myśli)</strong>, oznaczone symbolami matematycznymi.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-xs text-muted">
+              Pojęcie złożone = kombinacja pojęć prostych (A × B × C)
+            </div>
+          </article>
+
+          <article class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-3">
+                <span>03 · RACHUNEK LOGIKA</span>
+                <span>ALGORYTM</span>
+              </div>
+              <h3 class="font-serif italic text-2xl font-semibold text-ink mb-3">
+                Calculus ratiocinator
+              </h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Projekt <em class="font-serif text-lg">calculus ratiocinator</em> – Leibniz marzył o języku symbolicznym i rachunku rozumowania, dzięki którym przynajmniej część sporów można byłoby rozstrzygać za pomocą jawnych reguł obliczeniowych.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-xs text-muted">
+              Operacje na pojęciach jako operacje arytmetyczne
+            </div>
+          </article>
+        </div>
+
+        <!-- Minimalistyczny pasek schematu kombinatoryki -->
+        <div class="border border-hairline bg-paper p-4 rounded flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+          <span class="text-muted uppercase tracking-wider">Schemat kombinatoryczny Leibniza:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 bg-surface border border-hairline rounded">Pojęcie pierwotne α</span>
+            <span class="text-accent">+</span>
+            <span class="px-2.5 py-1 bg-surface border border-hairline rounded">Pojęcie pierwotne β</span>
+            <span class="text-accent">→</span>
+            <span class="px-2.5 py-1 bg-surface border border-accent/50 text-accent rounded font-semibold">Pojęcie złożone (α · β)</span>
+            <span class="text-accent">→</span>
+            <span class="px-2.5 py-1 bg-surface border border-hairline rounded">Weryfikacja rachunkowa</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Gottfried Wilhelm Leibniz, De Arte Combinatoria (1666)</span>
+        <span>Slajd 05 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 06: GOTTFRIED WILHELM LEIBNIZ (CALCULEMUS!)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Gottfried Wilhelm Leibniz (Calculemus!)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>06 / 11 — Gottfried Wilhelm Leibniz (Calculemus!)</span>
+        <span>O sztuce inwencji (1685) · Machina arithmetica</span>
+      </header>
+
+      <div class="my-auto py-4 space-y-5">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+            II. Mechanizacja rachunku
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Gottfried Wilhelm Leibniz <span class="italic font-normal text-accent">(Calculemus!)</span>
+          </h2>
+        </div>
+
+        <!-- Pełny cytat z O sztuce inwencji (1685) -->
+        <blockquote class="bg-surface border-l-2 border-accent p-5 sm:p-6 rounded-r">
+          <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-ink leading-relaxed">
+            „Jedynym sposobem naprawienia naszych rozumowań jest uczynienie ich tak namacalnymi, jak rozumowania matematyków, tak abyśmy mogli znaleźć nasz błąd na pierwszy rzut oka, a kiedy zdarzają się spory między ludźmi, moglibyśmy po prostu powiedzieć: <span class="not-italic font-semibold text-accent">Policzmy! [Calculemus!]</span>, bez dalszych ceremonii, aby zobaczyć, kto ma rację”
+          </p>
+          <footer class="font-mono text-xs text-muted mt-3">
+            — Gottfried Wilhelm Leibniz, <span class="italic">O sztuce inwencji</span>, 1685
+          </footer>
+        </blockquote>
+
+        <!-- Kontekst techniczny: Machina arithmetica + Interaktywny symulator Walca Schodkowego -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border border-hairline bg-paper p-5 rounded">
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-accent">
+              Realizacja inżynieryjna · Walec schodkowy Leibniza
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink">
+              Machina arithmetica
+            </h3>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Leibniz zbudował maszynę arytmetyczną z walcem schodkowym (<em class="font-serif text-lg">Machina arithmetica</em>). Jako pierwsza potrafiła <strong class="font-semibold">dodawać, odejmować, mnożyć i dzielić</strong>. Mechanizm stał się ważnym rozwiązaniem stosowanym w późniejszych kalkulatorach mechanicznych.
+            </p>
+            <div class="pt-2 border-t border-hairline text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-mono uppercase block mb-0.5">Zasada działania:</strong>
+              Walec posiada 9 zębów (schodków) o rosnącej długości. Przesunięcie kółka odbiorczego na pozycję cyfry <span class="font-mono text-accent font-semibold">N</span> sprawia, że podczas jednego pełnego obrotu korbą walec zahacza o kółko dokładnie <span class="font-mono text-accent font-semibold">N</span> razy.
+            </div>
+          </div>
+
+          <!-- Interaktywny symulator walca schodkowego (Staffelwalze) -->
+          <div class="lg:col-span-7 bg-surface p-4 rounded border border-hairline">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-hairline pb-2.5 mb-3">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-accent font-semibold block">
+                  Interaktywny Walec Schodkowy (Staffelwalze)
+                </span>
+                <span class="text-[11px] text-muted">Wybierz cyfrę (0–9) i zakręć korbą, aby wykonać rachunek</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="crankSteppedDrum()"
+                  class="px-3 py-1.5 text-xs font-mono uppercase bg-accent text-white rounded hover:opacity-90 transition font-medium"
+                >
+                  ↻ Obróć korbą (+1 obrót)
+                </button>
+                <button
+                  type="button"
+                  onclick="resetSteppedDrum()"
+                  class="px-2.5 py-1.5 text-xs font-mono uppercase border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Wybór cyfry N (pozycja przesuwnego kółka zębatego) -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-muted shrink-0">Ustawiona cyfra (N):</span>
+              <div id="drum-digit-buttons" class="grid grid-cols-10 gap-1 w-full max-w-md">
+                <!-- Generowane przez JS (0..9) -->
+              </div>
+            </div>
+
+            <!-- Wizualizacja 9 zębów o zmiennej długości i pozycji kółka odbiorczego -->
+            <div class="bg-paper border border-hairline p-3 rounded relative">
+              <div class="flex justify-between items-center text-[10px] font-mono text-muted mb-1.5">
+                <span>9 schodków (zębów) na obwodzie walca</span>
+                <span id="drum-gear-label" class="text-accent font-semibold">Pozycja kółka: cyfra 4 (zazębia 4 zęby)</span>
+              </div>
+
+              <div id="drum-teeth-container" class="space-y-1 py-1">
+                <!-- Generowane przez JS -->
+              </div>
+            </div>
+
+            <!-- Wynik w liczniku maszyny -->
+            <div class="mt-3 grid grid-cols-3 gap-2 font-mono text-xs">
+              <div class="bg-paper border border-hairline p-2 rounded">
+                <span class="text-[10px] text-muted block">NASTAWIONA CYFRA</span>
+                <span id="drum-stat-digit" class="text-sm font-bold text-ink">4</span>
+              </div>
+              <div class="bg-paper border border-hairline p-2 rounded">
+                <span class="text-[10px] text-muted block">OBROTY KORBY</span>
+                <span id="drum-stat-turns" class="text-sm font-bold text-ink">0</span>
+              </div>
+              <div class="bg-paper border border-accent p-2 rounded">
+                <span class="text-[10px] text-accent block">WYNIK W LICZNIKU</span>
+                <span id="drum-stat-total" class="text-sm font-bold text-accent">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Gottfried Wilhelm Leibniz, O sztuce inwencji (1685)</span>
+        <span>Slajd 06 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 07: GOTTFRIED WILHELM LEIBNIZ (MŁYN)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Gottfried Wilhelm Leibniz (Młyn)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>07 / 11 — Gottfried Wilhelm Leibniz (Młyn)</span>
+        <span>Monadologia (1714, § 17) · Eksperyment myślowy</span>
+      </header>
+
+      <div class="my-auto py-6 space-y-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-2">
+            II. Granice mechanicyzmu i problem świadomości
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Gottfried Wilhelm Leibniz <span class="italic font-normal text-muted">(Młyn)</span>
+          </h2>
+        </div>
+
+        <!-- Pełny cytat z Monadologii § 17 -->
+        <blockquote class="bg-surface border-l-2 border-accent p-6 sm:p-8 rounded-r">
+          <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-ink leading-relaxed">
+            „Przypuściwszy zaś, że istnieje maszyna, której budowa pozwala myśleć, czuć, miewać percepcje, będzie ją sobie można wyobrazić powiększoną z zachowaniem tych samych proporcji, tak żeby można do niej wejść jak do młyna. Co założywszy, i oglądając ją od wewnątrz, znajdzie się tylko części popychające jedna drugą, a nigdy nic, co by wytłumaczyło jakąkolwiek percepcję”
+          </p>
+          <footer class="font-mono text-xs text-muted mt-4">
+            — Gottfried Wilhelm Leibniz, <span class="italic">Monadologia</span>, 1714, § 17
+          </footer>
+        </blockquote>
+
+        <!-- Dwa kluczowe pytania z konspektu -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="border border-hairline bg-paper p-6 rounded">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent block mb-2">
+              Perspektywa XVII / XVIII wieku
+            </span>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-2">
+              Problem Leibniza
+            </h3>
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              Czy opis mechanicznych oddziaływań wyjaśnia percepcję?
+            </p>
+          </div>
+
+          <div class="border border-accent/50 bg-surface p-6 rounded">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent block mb-2">
+              Perspektywa współczesnej kognitywistyki i AI
+            </span>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-2">
+              Współczesne rozwinięcie
+            </h3>
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              Czy opis przetwarzania informacji wystarcza do wyjaśnienia doświadczenia lub rozumienia?
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Antycypacja „trudnego problemu świadomości” oraz argumentu Chińskiego Pokoju</span>
+        <span>Slajd 07 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 08: ALAN TURING (MASZYNA TURINGA)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Alan Turing (Maszyna Turinga)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>08 / 11 — Alan Turing (Maszyna Turinga)</span>
+        <span>On Computable Numbers (1936) · Uniwersalna maszyna</span>
+      </header>
+
+      <div class="my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Lewa kolumna: Punkty konspektu -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+              III. Matematyczna definicja obliczania
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+              Alan Turing <span class="italic font-normal text-muted">(Maszyna Turinga)</span>
+            </h2>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <div class="border-l-2 border-hairline pl-4 py-1">
+              <span class="font-mono text-xs text-accent uppercase block mb-1">01 · Model teoretyczny</span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Model teoretyczny: nieskończona taśma podzielona na komórki, głowica czytająco-pisząca oraz skończona tabela stanów (instrukcji).
+              </p>
+            </div>
+
+            <div class="border-l-2 border-hairline pl-4 py-1">
+              <span class="font-mono text-xs text-accent uppercase block mb-1">02 · Kod i dane w jednej pamięci</span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Zamiast budować osobną maszynę z kół zębatych do każdego zadania (jak u Leibniza), instrukcje programu zapisuje się na tej samej taśmie co dane.
+              </p>
+            </div>
+
+            <div class="border-l-2 border-accent pl-4 py-2 bg-surface rounded-r">
+              <span class="font-mono text-xs text-accent uppercase font-semibold block mb-1">03 · Uniwersalna maszyna Turinga</span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed font-medium">
+                Uniwersalna maszyna Turinga: Na taśmie znajdują się zarówno dane jak i opis dowolnej maszyny Turinga.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: Interaktywna wizualizacja taśmy Uniwersalnej Maszyny Turinga (ruch w LEWO i w PRAWO) -->
+        <div class="lg:col-span-6 bg-surface border border-hairline p-5 sm:p-6 rounded">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3 mb-3">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-accent block font-semibold">
+                Symulator Maszyny Turinga
+              </span>
+              <span class="text-xs text-muted">Głowica porusza się w obu kierunkach (← LEWO / PRAWO →)</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button
+                type="button"
+                onclick="stepTuringProgram()"
+                class="px-3 py-1.5 text-xs font-mono uppercase bg-accent text-white rounded hover:opacity-90 transition font-medium"
+              >
+                Krok programu (wg tabeli)
+              </button>
+              <button
+                type="button"
+                onclick="resetTuringMachine()"
+                class="px-2.5 py-1.5 text-xs font-mono uppercase border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Ręczne sterowanie głowicą w dowolnym kierunku -->
+          <div class="grid grid-cols-3 gap-2 mb-3 font-mono text-xs">
+            <button
+              type="button"
+              onclick="moveTuringHead(-1)"
+              class="px-2.5 py-1.5 border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+            >
+              ← Głowica w lewo (L)
+            </button>
+            <button
+              type="button"
+              onclick="flipTuringBit()"
+              class="px-2.5 py-1.5 border border-hairline bg-paper text-accent font-semibold rounded hover:border-accent transition"
+            >
+              ✎ Zmień bit (0 ↔ 1)
+            </button>
+            <button
+              type="button"
+              onclick="moveTuringHead(1)"
+              class="px-2.5 py-1.5 border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+            >
+              Głowica w prawo (P) →
+            </button>
+          </div>
+
+          <!-- Etykiety sekcji taśmy -->
+          <div class="grid grid-cols-8 gap-1.5 text-[10px] font-mono text-muted mb-1 text-center">
+            <div class="col-span-3 border-b border-accent/40 pb-0.5 text-accent">OPIS PROGRAMU [M]</div>
+            <div class="col-span-5 border-b border-hairline pb-0.5">DANE ROBOCZE NA TAŚMIE</div>
+          </div>
+
+          <!-- Komórki taśmy -->
+          <div id="turing-tape-container" class="grid grid-cols-8 gap-1.5 my-2.5 font-mono text-sm">
+            <!-- Generowane przez JS -->
+          </div>
+
+          <!-- Status głowicy i stanu -->
+          <div class="bg-paper border border-hairline p-3 rounded mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+            <div>
+              <span class="text-muted block text-[10px]">AKTUALNY STAN I POZYCJA</span>
+              <span id="tm-state-label" class="text-accent font-semibold">Stan q₀ · Komórka D2</span>
+            </div>
+            <div>
+              <span class="text-muted block text-[10px]">OSTATNIA OPERACJA GŁOWICY</span>
+              <span id="tm-action-label" class="text-ink">Gotowa do ruchu w lewo (←) lub w prawo (→)</span>
+            </div>
+          </div>
+
+          <p class="mt-2.5 text-[11px] font-mono text-muted">
+            Tabela programu: w stanie <strong class="text-ink">q₀</strong> zamienia bit i idzie w <strong class="text-accent">PRAWO (→)</strong>; gdy napotka <strong class="text-ink">'0'</strong>, przechodzi w stan <strong class="text-ink">q₁</strong> i cofa głowicę w <strong class="text-accent">LEWO (←)</strong>. Możesz też sterować głowicą ręcznie.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Alan Turing, On Computable Numbers, with an Application to the Entscheidungsproblem (1936)</span>
+        <span>Slajd 08 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 09: ALAN TURING (GRA W NAŚLADOWANIE I TEST TURINGA)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Alan Turing (Gra w naśladowanie i Test Turinga)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>09 / 11 — Alan Turing (Gra w naśladowanie i Test Turinga)</span>
+        <span>Mind (1950) · Computing Machinery and Intelligence</span>
+      </header>
+
+      <div class="my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Lewa kolumna: Pełna treść z konspektu -->
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+              III. Operacyjne kryterium myślenia
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+              Alan Turing <span class="italic font-normal text-muted">(Gra w naśladowanie i Test Turinga)</span>
+            </h2>
+          </div>
+
+          <div class="space-y-3.5 text-sm sm:text-base text-ink leading-relaxed pt-1">
+            <div class="bg-surface border-l-2 border-accent p-4 rounded-r">
+              Artykuł <em class="font-serif text-lg">Computing Machinery and Intelligence</em> w czasopiśmie filozoficznym <em class="font-serif text-lg">Mind</em> (1950) zaczyna się od słów: <strong class="font-serif italic text-xl block mt-1 text-accent">„Proponuję rozważyć pytanie: Czy maszyny potrafią myśleć?”.</strong>
+            </div>
+
+            <div class="border-b border-hairline pb-3">
+              <strong class="font-mono text-xs uppercase text-accent block mb-1">Zasady Gry w naśladowanie (The Imitation Game):</strong>
+              trzech odizolowanych uczestników, którzy komunikują się tekstowo: <strong class="font-semibold">Mężczyzna (A)</strong>, <strong class="font-semibold">Kobieta (B)</strong> oraz <strong class="font-semibold">Sędzia (C)</strong>.
+            </div>
+
+            <div class="border-b border-hairline pb-3">
+              <strong class="font-mono text-xs uppercase text-accent block mb-1">Substytucja Turinga:</strong>
+              Turing zadał kluczowe pytanie: <strong class="font-semibold">Co się stanie, gdy w tej grze rolę osoby A przejmie maszyna?</strong>
+            </div>
+
+            <div>
+              <strong class="font-mono text-xs uppercase text-accent block mb-1">Prognoza na rok 2000:</strong>
+              Turing wierzył, że w ciągu 50 lat przeciętny sędzia nie będzie miał więcej niż <strong class="font-mono text-accent">70% szans</strong> na dokonanie właściwej identyfikacji po pięciu minutach zadawania pytań.
+            </div>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: Interaktywny schemat Gry w naśladowanie A / B / C -->
+        <div class="lg:col-span-5 bg-surface border border-hairline p-5 sm:p-6 rounded">
+          <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
+              Schemat komunikacji: A, B oraz Sędzia C
+            </span>
+          </div>
+
+          <!-- Przełącznik wariantu gry -->
+          <div class="grid grid-cols-2 gap-2 mb-5">
+            <button
+              type="button"
+              id="turing-mode-human"
+              onclick="setImitationMode('human')"
+              class="px-3 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition"
+            >
+              1. Gra klasyczna (A i B)
+            </button>
+            <button
+              type="button"
+              id="turing-mode-machine"
+              onclick="setImitationMode('machine')"
+              class="px-3 py-2 text-xs font-mono border border-hairline bg-paper text-ink rounded transition"
+            >
+              2. Test Turinga (A = Maszyna)
+            </button>
+          </div>
+
+          <!-- Wizualizacja pokoi A, B i C -->
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Uczestnik A -->
+              <div id="room-a-box" class="bg-paper border-2 border-accent p-3.5 rounded text-center">
+                <span class="font-mono text-xs text-accent font-bold block">UCZESTNIK A</span>
+                <span id="room-a-actor" class="font-serif text-xl font-semibold text-ink block my-1">Mężczyzna (A)</span>
+                <span id="room-a-goal" class="font-mono text-[11px] text-muted block">Cel: zmylić Sędziego C</span>
+              </div>
+
+              <!-- Uczestnik B -->
+              <div class="bg-paper border border-hairline p-3.5 rounded text-center">
+                <span class="font-mono text-xs text-muted font-bold block">UCZESTNIK B</span>
+                <span id="room-b-actor" class="font-serif text-xl font-semibold text-ink block my-1">Kobieta (B)</span>
+                <span id="room-b-goal" class="font-mono text-[11px] text-muted block">Cel: pomóc Sędziemu C</span>
+              </div>
+            </div>
+
+            <!-- Bariera izolacji i dalekopis -->
+            <div class="border-y border-dashed border-hairline py-2 text-center font-mono text-[11px] text-muted">
+              ↕ IZOLACJA FIZYCZNA · WYŁĄCZNIE KOMUNIKACJA TEKSTOWA ↕
+            </div>
+
+            <!-- Sędzia C -->
+            <div class="bg-paper border border-hairline p-4 rounded text-center">
+              <span class="font-mono text-xs uppercase text-accent font-semibold block">SĘDZIA (C)</span>
+              <p id="judge-question" class="font-sans text-xs text-muted mt-1">
+                Rozstrzyga na podstawie rozmowy tekstowej: który z graczy to Mężczyzna (A), a który to Kobieta (B)?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Alan Turing, Computing Machinery and Intelligence, „Mind” (1950)</span>
+        <span>Slajd 09 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 10: OD JAWNYCH REGUŁ DO WSPÓŁCZESNYCH MODELI „AI” (KONFRONTACJA)
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Od jawnych reguł do współczesnych modeli „AI” (Konfrontacja)">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>10 / 11 — Konfrontacja paradygmatów</span>
+        <span>Logika symboliczna vs Statystyczne modele językowe (LLM)</span>
+      </header>
+
+      <div class="my-auto py-6">
+        <div class="mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-2">
+            IV. Ewolucja paradygmatu
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Od jawnych reguł do współczesnych modeli „AI” <span class="italic font-normal text-muted">(Konfrontacja)</span>
+          </h2>
+        </div>
+
+        <!-- Trzy kolumny konfrontacji dokładnie według konspektu -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Kolumna 1: Arystoteles i Leibniz -->
+          <div class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-4">
+                <span>01 · PARADYGMAT SYMBOLICZNY</span>
+                <span>REGUŁY</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-4">
+                Arystoteles i Leibniz
+              </h3>
+              <p class="text-base text-ink leading-relaxed">
+                Nacisk na <strong class="font-semibold">jawne reguły i formalne struktury rozumowania</strong>.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline font-mono text-xs text-muted">
+              Dedukcja · Sylogistyka · Rachunek logiczny
+            </div>
+          </div>
+
+          <!-- Kolumna 2: Turing -->
+          <div class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-4">
+                <span>02 · PARADYGMAT OBLICZENIOWY</span>
+                <span>ALGORYTM</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-4">
+                Turing
+              </h3>
+              <p class="text-base text-ink leading-relaxed">
+                Ogólny model obliczania (<strong class="font-semibold">maszyna uniwersalna</strong>) oraz operacyjne kryterium inteligentnego zachowania (<strong class="font-semibold">Test Turinga</strong>).
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline font-mono text-xs text-muted">
+              Uniwersalna wykonywalność · Kryterium behawioralne
+            </div>
+          </div>
+
+          <!-- Kolumna 3: Współczesne LLM -->
+          <div class="bg-surface border-2 border-accent p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-4">
+                <span>03 · PARADYGMAT STATYSTYCZNY</span>
+                <span>WZORCE</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-4">
+                Współczesne modele językowe (LLM)
+              </h3>
+              <p class="text-base text-ink leading-relaxed">
+                Nie działają wyłącznie poprzez wykonywanie jawnie zapisanych reguł logicznych, lecz <strong class="font-semibold text-accent">uczą się statystycznych wzorców na podstawie ogromnych zbiorów danych</strong>.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline font-mono text-xs text-muted">
+              Sieci neuronowe · Predykcja rozkładów prawdopodobieństwa
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Przejście od jawnej reprezentacji reguł (GOFAI) do uczenia reprezentacji z danych</span>
+        <span>Slajd 10 z 11</span>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         SLAJD 11: PODSUMOWANIE
+    ====================================================================== -->
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Podsumowanie">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>11 / 11 — Podsumowanie i pytania otwarte</span>
+        <span>Synteza 2300 lat historii idei</span>
+      </header>
+
+      <div class="my-auto py-4 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+            V. Wnioski końcowe
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight mb-2">
+            Podsumowanie
+          </h2>
+          <p class="font-serif italic text-xl sm:text-2xl text-muted">
+            Droga sztucznej inteligencji to 2300 lat stopniowego oddzielania czystej formy od treści:
+          </p>
+        </div>
+
+        <!-- Trzy punkty wkładu filozofów -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface border border-hairline p-5 rounded">
+            <span class="font-mono text-xs text-accent block mb-1">01 · ARYSTOTELES</span>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Arystoteles dał „AI” reguły wnioskowania i strukturę pojęć (<em class="font-serif text-lg">Organon</em>).
+            </p>
+          </div>
+
+          <div class="bg-surface border border-hairline p-5 rounded">
+            <span class="font-mono text-xs text-accent block mb-1">02 · LEIBNIZ</span>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Leibniz dał „AI” ideę rachunku symboli i rachunku rozumowania (<em class="font-serif text-lg">Calculemus!</em>).
+            </p>
+          </div>
+
+          <div class="bg-surface border border-hairline p-5 rounded">
+            <span class="font-mono text-xs text-accent block mb-1">03 · TURING</span>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Turing dał „AI” uniwersalną maszynę wykonawczą.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dwa pytania otwarte na koniec (dokładnie wg konspektu) -->
+        <div class="border-t border-hairline pt-5 space-y-4">
+          <div class="font-mono text-xs uppercase tracking-widest text-accent">
+            Pytania do dyskusji
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="border-l-2 border-accent pl-5 py-2 bg-surface/60 rounded-r">
+              <span class="font-mono text-xs text-muted uppercase block mb-1">Pytanie I</span>
+              <p class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                Czy skuteczne operowanie językiem świadczy o jego rozumieniu?
+              </p>
+            </div>
+
+            <div class="border-l-2 border-accent pl-5 py-2 bg-surface/60 rounded-r">
+              <span class="font-mono text-xs text-muted uppercase block mb-1">Pytanie II</span>
+              <p class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                Czy samo przetwarzanie symboli i wzorców językowych może wystarczyć do rozumienia? A jeśli nie, to czego brakuje?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Dziękuję za uwagę · Zapraszam do dyskusji</span>
+        <span>Slajd 11 z 11</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       DOLNY PASEK NAWIGACYJNY (HUD)
+  ====================================================================== -->
+  <nav
+    id="bottom-hud"
+    aria-label="Nawigacja prezentacji"
+    class="fixed bottom-0 left-0 right-0 z-40 bg-paper/90 backdrop-blur-md border-t border-hairline px-4 sm:px-8 py-2.5 flex items-center justify-between text-xs font-mono"
+  >
+  <a
+  href="/slides/"
+  class="px-2.5 py-1.5 border border-hairline bg-surface hover:border-accent rounded text-muted hover:text-ink transition"
+  title="Powrót do katalogu prezentacji"
+>
+  &larr; /slides
+</a>
+
+    <!-- Lewa strona: Szuflada spisu slajdów + numer slajdu -->
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        onclick="toggleDrawer()"
+        class="px-3 py-1.5 border border-hairline bg-surface hover:border-accent rounded flex items-center gap-2 text-ink transition"
+        title="Spis slajdów (M)"
+      >
+        <span>☰ Spis slajdów</span>
+      </button>
+      <span id="hud-counter" class="text-muted hidden sm:inline">01 / 11</span>
+      <span id="hud-slide-title" class="text-ink font-sans font-medium truncate max-w-[200px] md:max-w-md hidden md:inline">
+        Od Organonu przez Calculemus! do maszyny uniwersalnej
+      </span>
+    </div>
+
+    <!-- Środek: Przyciski Poprzedni / Następny -->
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="btn-prev"
+        onclick="changeSlide(-1)"
+        class="px-3 py-1.5 border border-hairline bg-surface hover:border-accent rounded text-ink disabled:opacity-35 transition"
+        aria-label="Poprzedni slajd"
+      >
+        ← Poprzedni
+      </button>
+      <button
+        type="button"
+        id="btn-next"
+        onclick="changeSlide(1)"
+        class="px-3 py-1.5 border border-accent bg-accent text-white hover:opacity-90 rounded disabled:opacity-35 transition"
+        aria-label="Następny slajd"
+      >
+        Następny →
+      </button>
+    </div>
+
+    <!-- Prawa strona: Widok siatki, Druk PDF, Motyw, Pełny ekran -->
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        onclick="toggleGridModal()"
+        class="px-2.5 py-1.5 border border-hairline bg-surface hover:border-accent rounded text-ink transition hidden sm:inline-block"
+        title="Widok siatki wszystkich slajdów (G)"
+      >
+        Siatka
+      </button>
+      <button
+        type="button"
+        onclick="window.print()"
+        class="px-2.5 py-1.5 border border-hairline bg-surface hover:border-accent rounded text-ink transition hidden lg:inline-block"
+        title="Drukuj lub Zapisz jako PDF (A4 poziomo)"
+      >
+        PDF / Drukuj
+      </button>
+      <button
+        type="button"
+        id="btn-theme"
+        onclick="toggleTheme()"
+        class="px-2.5 py-1.5 border border-hairline bg-surface hover:border-accent rounded text-ink transition"
+        title="Przełącz motyw Jasny / Ciemny (T)"
+      >
+        ◐ Motyw
+      </button>
+      <button
+        type="button"
+        onclick="toggleFullscreen()"
+        class="px-2.5 py-1.5 border border-hairline bg-surface hover:border-accent rounded text-ink transition"
+        title="Pełny ekran (F)"
+      >
+        ⛶
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       SZUFLADA SPISU SLAJDÓW (DRAWER)
+  ====================================================================== -->
+  <div
+    id="drawer-overlay"
+    class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs"
+    onclick="toggleDrawer()"
+  >
+    <aside
+      class="w-full max-w-md bg-paper border-r border-hairline h-full p-6 flex flex-col justify-between overflow-y-auto"
+      onclick="event.stopPropagation()"
+    >
+      <div>
+        <div class="flex items-center justify-between border-b border-hairline pb-4 mb-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">Spis treści (11 slajdów)</span>
+          <button
+            type="button"
+            onclick="toggleDrawer()"
+            class="font-mono text-xs text-muted hover:text-ink px-2 py-1"
+          >
+            ✕ Zamknij
+          </button>
+        </div>
+        <div id="drawer-list" class="space-y-1.5"></div>
+      </div>
+
+      <div class="pt-4 border-t border-hairline font-mono text-[11px] text-muted space-y-1">
+        <div>Skróty klawiszowe:</div>
+        <div>[← / → / Spacja] Nawigacja · [G] Siatka · [T] Motyw · [F] Pełny ekran</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MODAL SIATKI WSZYSTKICH SLAJDÓW (GRID VIEW)
+  ====================================================================== -->
+  <div
+    id="grid-modal"
+    class="fixed inset-0 z-50 hidden bg-paper/95 backdrop-blur-md p-6 sm:p-12 overflow-y-auto"
+  >
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between border-b border-hairline pb-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block">Przegląd prezentacji</span>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Wszystkie slajdy (01 – 11)</h3>
+        </div>
+        <div class="flex gap-3">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3 py-1.5 text-xs font-mono border border-accent text-accent rounded hover:bg-accent hover:text-white transition"
+          >
+            Drukuj do PDF (A4 poziomo)
+          </button>
+          <button
+            type="button"
+            onclick="toggleGridModal()"
+            class="px-3 py-1.5 text-xs font-mono border border-hairline bg-surface text-ink rounded"
+          >
+            ✕ Zamknij (Esc)
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SKRYPT OBSŁUGI PREZENTACJI I MODUŁÓW INTERAKTYWNYCH
+  ====================================================================== -->
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    // 1. Nawigacja między slajdami
+    function showSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+
+      // Aktualizacja licznika i paska postępu
+      const formattedNum = String(currentSlide + 1).padStart(2, '0');
+      const formattedTotal = String(totalSlides).padStart(2, '0');
+      document.getElementById('hud-counter').textContent = `${formattedNum} / ${formattedTotal}`;
+      document.getElementById('hud-slide-title').textContent = slides[currentSlide].getAttribute('data-title');
+
+      const pct = ((currentSlide + 1) / totalSlides) * 100;
+      document.getElementById('top-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('btn-prev').disabled = currentSlide === 0;
+      document.getElementById('btn-next').disabled = currentSlide === totalSlides - 1;
+
+      renderDrawerList();
+    }
+
+    function changeSlide(delta) {
+      showSlide(currentSlide + delta);
+    }
+
+    // 2. Budowanie listy w szufladzie i modalu siatki
+    function renderDrawerList() {
+      const listEl = document.getElementById('drawer-list');
+      listEl.innerHTML = slides
+        .map((s, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const title = s.getAttribute('data-title');
+          const isCurrent = idx === currentSlide;
+          return `
+            <button
+              type="button"
+              onclick="goToSlideFromMenu(${idx})"
+              class="w-full text-left px-3 py-2.5 rounded border transition flex items-baseline gap-3 ${
+                isCurrent
+                  ? 'border-accent bg-surface text-ink font-semibold'
+                  : 'border-transparent hover:border-hairline text-muted hover:text-ink'
+              }"
+            >
+              <span class="font-mono text-xs ${isCurrent ? 'text-accent' : 'text-muted'}">${num}</span>
+              <span class="text-sm truncate">${title}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderGridCards() {
+      const container = document.getElementById('grid-cards-container');
+      container.innerHTML = slides
+        .map((s, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const title = s.getAttribute('data-title');
+          const isCurrent = idx === currentSlide;
+          return `
+            <button
+              type="button"
+              onclick="goToSlideFromGrid(${idx})"
+              class="text-left p-5 rounded border transition flex flex-col justify-between h-36 ${
+                isCurrent
+                  ? 'border-accent bg-surface'
+                  : 'border-hairline bg-paper hover:border-accent'
+              }"
+            >
+              <div class="flex items-center justify-between w-full font-mono text-xs">
+                <span class="text-accent font-semibold">SLAJD ${num}</span>
+                ${isCurrent ? '<span class="text-[10px] px-2 py-0.5 bg-accent text-white rounded">AKTYWNY</span>' : ''}
+              </div>
+              <div class="font-serif text-xl font-semibold text-ink leading-snug">${title}</div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function goToSlideFromMenu(idx) {
+      showSlide(idx);
+      toggleDrawer();
+    }
+
+    function goToSlideFromGrid(idx) {
+      showSlide(idx);
+      toggleGridModal();
+    }
+
+    function toggleDrawer() {
+      const el = document.getElementById('drawer-overlay');
+      el.classList.toggle('hidden');
+    }
+
+    function toggleGridModal() {
+      const el = document.getElementById('grid-modal');
+      if (el.classList.contains('hidden')) {
+        renderGridCards();
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    // 3. Przełącznik motywu Jasny / Ciemny
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+    }
+
+    // 4. Pełny ekran
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // 5. Interaktywny moduł sylogizmu Barbara na Slajdzie 3 (A - najszerszy, B - średni, C - najwęższy)
+    const syllogismPresets = [
+      {
+        a: 'śmiertelny',
+        b: 'człowiek',
+        c: 'Grek',
+        p1: 'Każdy <strong>człowiek</strong> jest <strong>śmiertelny</strong>.',
+        p2: 'Każdy <strong class="text-accent">Grek</strong> jest <strong>człowiekiem</strong>.',
+        conc: 'Zatem: Każdy <strong class="text-accent">Grek</strong> jest <strong>śmiertelny</strong>.',
+        scope: '[A: śmiertelny ⊃ [B: człowiek ⊃ <strong class="text-accent">[C: Grek]</strong>]]',
+        note: 'Nawet nie wiedząc, kim są Grecy, wiemy, że wniosek wynika niezawodnie z formy.',
+      },
+      {
+        a: 'człowiek',
+        b: 'Grek',
+        c: 'Ateńczyk',
+        p1: 'Każdy <strong>Grek</strong> jest <strong>człowiekiem</strong>.',
+        p2: 'Każdy <strong class="text-accent">Ateńczyk</strong> jest <strong>Grekiem</strong>.',
+        conc: 'Zatem: Każdy <strong class="text-accent">Ateńczyk</strong> jest <strong>człowiekiem</strong>.',
+        scope: '[A: człowiek ⊃ [B: Grek ⊃ <strong class="text-accent">[C: Ateńczyk]</strong>]]',
+        note: 'Nawet nie wiedząc, kim są Ateńczycy i Grecy, wiemy, że wniosek wynika niezawodnie z formy.',
+      },
+      {
+        a: 'P',
+        b: 'M',
+        c: 'S',
+        p1: 'Każde <strong class="font-mono">M</strong> jest <strong class="font-mono">P</strong>.',
+        p2: 'Każde <strong class="text-accent font-mono">S</strong> jest <strong class="font-mono">M</strong>.',
+        conc: 'Zatem: Każde <strong class="text-accent font-mono">S</strong> jest <strong class="font-mono">P</strong>.',
+        scope: '[A (większy) ⊃ [B (średni) ⊃ <strong class="text-accent">[C (mniejszy)]</strong>]]',
+        note: 'Czysty schemat Arystotelesa z Analityk pierwszych: jeśli A orzeka się o każdym B, a B o każdym C, to A orzeka się o każdym C.',
+      },
+    ];
+
+    function updateSyllogism(presetIdx) {
+      const item = syllogismPresets[presetIdx];
+      document.getElementById('syl-var-a').textContent = item.a;
+      document.getElementById('syl-var-b').textContent = item.b;
+      document.getElementById('syl-var-c').textContent = item.c;
+      document.getElementById('syl-prem-1').innerHTML = item.p1;
+      document.getElementById('syl-prem-2').innerHTML = item.p2;
+      document.getElementById('syl-conc').innerHTML = item.conc;
+      document.getElementById('syl-scope-diagram').innerHTML = item.scope;
+      document.getElementById('syl-note').textContent = item.note;
+
+      [0, 1, 2].forEach((i) => {
+        const btn = document.getElementById(`syl-btn-${i}`);
+        if (i === presetIdx) {
+          btn.className = 'syl-btn px-2.5 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition';
+        } else {
+          btn.className = 'syl-btn px-2.5 py-2 text-xs font-mono border border-hairline bg-paper text-ink hover:border-accent rounded transition';
+        }
+      });
+    }
+
+    // 6. Interaktywny symulator Walca Schodkowego Leibniza (Staffelwalze) na Slajdzie 6
+    let drumDigit = 4;
+    let drumTurns = 0;
+    let drumTotal = 0;
+
+    function renderSteppedDrum() {
+      const btnContainer = document.getElementById('drum-digit-buttons');
+      if (btnContainer) {
+        btnContainer.innerHTML = Array.from({ length: 10 }, (_, d) => {
+          const active = d === drumDigit;
+          return `
+            <button
+              type="button"
+              onclick="selectDrumDigit(${d})"
+              class="py-1 text-xs font-mono rounded border transition ${
+                active
+                  ? 'border-accent bg-accent text-white font-bold'
+                  : 'border-hairline bg-paper text-ink hover:border-accent'
+              }"
+            >
+              ${d}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const teethContainer = document.getElementById('drum-teeth-container');
+      if (teethContainer) {
+        // 9 zębów walca o rosnącej długości; ząb i (1..9) zazębia się z kółkiem odbiorczym, gdy i <= drumDigit
+        teethContainer.innerHTML = Array.from({ length: 9 }, (_, idx) => {
+          const toothNum = idx + 1;
+          const isEngaged = toothNum <= drumDigit;
+          const widthPct = toothNum * 10;
+          return `
+            <div class="flex items-center gap-2 font-mono text-[10px]">
+              <span class="w-12 text-muted">Ząb #${toothNum}</span>
+              <div class="flex-1 bg-surface rounded h-2.5 overflow-hidden relative border border-hairline/60">
+                <div
+                  class="h-full transition-all duration-300 ${
+                    isEngaged ? 'bg-accent' : 'bg-muted/35'
+                  }"
+                  style="width: ${widthPct}%"
+                ></div>
+              </div>
+              <span class="w-20 text-right ${isEngaged ? 'text-accent font-semibold' : 'text-muted'}">
+                ${isEngaged ? '● zazębiony' : '○ mija kółko'}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const gearLabel = document.getElementById('drum-gear-label');
+      if (gearLabel) {
+        gearLabel.textContent = `Pozycja kółka: cyfra ${drumDigit} (zazębia ${drumDigit} z 9 zębów)`;
+      }
+
+      document.getElementById('drum-stat-digit').textContent = String(drumDigit);
+      document.getElementById('drum-stat-turns').textContent = String(drumTurns);
+      document.getElementById('drum-stat-total').textContent = `${drumTotal} (${drumDigit} × ${drumTurns})`;
+    }
+
+    function selectDrumDigit(digit) {
+      drumDigit = digit;
+      drumTurns = 0;
+      drumTotal = 0;
+      renderSteppedDrum();
+    }
+
+    function crankSteppedDrum() {
+      drumTurns += 1;
+      drumTotal += drumDigit;
+      renderSteppedDrum();
+    }
+
+    function resetSteppedDrum() {
+      drumTurns = 0;
+      drumTotal = 0;
+      renderSteppedDrum();
+    }
+
+    // 7. Symulator Taśmy Maszyny Turinga na Slajdzie 8 (ruch w LEWO i w PRAWO)
+    const initialTape = ['M:q₀/q₁', '0→1,L', '1→0,P', '1', '1', '0', '1', '0'];
+    let tapeData = [...initialTape];
+    let headPos = 4; // Zaczynamy na komórce D2 (indeks 4), by móc od razu iść w lewo lub w prawo
+    let tmState = 'q₀';
+    let stepCount = 0;
+
+    function renderTuringTape() {
+      const container = document.getElementById('turing-tape-container');
+      if (!container) return;
+      container.innerHTML = tapeData
+        .map((cell, idx) => {
+          const isProgram = idx < 3;
+          const isHead = idx === headPos;
+          return `
+            <div class="tape-cell p-2.5 rounded border text-center relative ${
+              isHead
+                ? 'active-cell font-bold text-accent'
+                : isProgram
+                ? 'border-accent/30 bg-paper/70 text-muted text-xs'
+                : 'border-hairline bg-paper text-ink'
+            }">
+              <span class="block text-[9px] text-muted mb-0.5">${isProgram ? 'KOD' : `D${idx - 2}`}</span>
+              <span>${cell}</span>
+              ${isHead ? '<span class="block text-[10px] text-accent mt-0.5">▲ GŁOWICA</span>' : '<span class="block text-[10px] opacity-0 mt-0.5">▲</span>'}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Krok automatyczny według dwukierunkowej tabeli stanów (q₀ i q₁)
+    function stepTuringProgram() {
+      const currentVal = tapeData[headPos];
+      stepCount++;
+      let directionText = '';
+      let nextState = tmState;
+
+      if (tmState === 'q₀') {
+        if (currentVal === '1') {
+          tapeData[headPos] = '0';
+          headPos = Math.min(tapeData.length - 1, headPos + 1);
+          directionText = 'PRAWO (→)';
+          nextState = 'q₀';
+        } else {
+          tapeData[headPos] = '1';
+          headPos = Math.max(3, headPos - 1);
+          directionText = 'LEWO (←)';
+          nextState = 'q₁';
+        }
+      } else {
+        // Stan q₁: porusza się w lewo lub wraca do q₀ i idzie w prawo
+        if (currentVal === '1') {
+          tapeData[headPos] = '0';
+          headPos = Math.max(3, headPos - 1);
+          directionText = 'LEWO (←)';
+          nextState = 'q₀';
+        } else {
+          tapeData[headPos] = '1';
+          headPos = Math.min(tapeData.length - 1, headPos + 1);
+          directionText = 'PRAWO (→)';
+          nextState = 'q₀';
+        }
+      }
+
+      tmState = nextState;
+      const newVal = currentVal === '1' ? '0' : '1';
+      document.getElementById('tm-state-label').textContent = `Stan ${tmState} · Krok #${stepCount} · Komórka D${headPos - 2}`;
+      document.getElementById('tm-action-label').textContent = `Zapisano '${newVal}', ruch głowicy w ${directionText}`;
+      renderTuringTape();
+    }
+
+    // Ręczny ruch głowicy w LEWO (-1) lub w PRAWO (+1)
+    function moveTuringHead(delta) {
+      const nextPos = headPos + delta;
+      if (nextPos < 3 || nextPos >= tapeData.length) {
+        document.getElementById('tm-action-label').textContent =
+          nextPos < 3 ? 'Granica sekcji danych (po lewej jest opis programu [M])' : 'Koniec widocznego fragmentu taśmy';
+        return;
+      }
+      headPos = nextPos;
+      const dirLabel = delta < 0 ? 'LEWO (←)' : 'PRAWO (→)';
+      document.getElementById('tm-state-label').textContent = `Stan ${tmState} · Komórka D${headPos - 2}`;
+      document.getElementById('tm-action-label').textContent = `Przesunięto głowicę w ${dirLabel} na komórkę D${headPos - 2}`;
+      renderTuringTape();
+    }
+
+    // Ręczna zmiana bitu pod głowicą
+    function flipTuringBit() {
+      const currentVal = tapeData[headPos];
+      const inverted = currentVal === '1' ? '0' : '1';
+      tapeData[headPos] = inverted;
+      document.getElementById('tm-action-label').textContent = `Nadpisano komórkę D${headPos - 2}: '${currentVal}' → '${inverted}'`;
+      renderTuringTape();
+    }
+
+    function resetTuringMachine() {
+      tapeData = [...initialTape];
+      headPos = 4;
+      tmState = 'q₀';
+      stepCount = 0;
+      document.getElementById('tm-state-label').textContent = 'Stan q₀ · Komórka D2';
+      document.getElementById('tm-action-label').textContent = 'Gotowa do ruchu w lewo (←) lub w prawo (→)';
+      renderTuringTape();
+    }
+
+    // 8. Przełącznik Gry w naśladowanie na Slajdzie 9 (Kobieta (B) w grze klasycznej vs Człowiek (B) w Teście Turinga)
+    function setImitationMode(mode) {
+      const btnHuman = document.getElementById('turing-mode-human');
+      const btnMachine = document.getElementById('turing-mode-machine');
+      const actorA = document.getElementById('room-a-actor');
+      const goalA = document.getElementById('room-a-goal');
+      const actorB = document.getElementById('room-b-actor');
+      const goalB = document.getElementById('room-b-goal');
+      const judgeQ = document.getElementById('judge-question');
+
+      if (mode === 'human') {
+        btnHuman.className = 'px-3 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition';
+        btnMachine.className = 'px-3 py-2 text-xs font-mono border border-hairline bg-paper text-ink rounded transition';
+        actorA.textContent = 'Mężczyzna (A)';
+        goalA.textContent = 'Cel: zmylić Sędziego C';
+        actorB.textContent = 'Kobieta (B)';
+        goalB.textContent = 'Cel: pomóc Sędziemu C';
+        judgeQ.textContent = 'Rozstrzyga na podstawie rozmowy tekstowej: który z graczy to Mężczyzna (A), a który to Kobieta (B)?';
+      } else {
+        btnMachine.className = 'px-3 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition';
+        btnHuman.className = 'px-3 py-2 text-xs font-mono border border-hairline bg-paper text-ink rounded transition';
+        actorA.textContent = 'Maszyna (A)';
+        goalA.textContent = 'Cel: przekonać Sędziego C, że jest człowiekiem';
+        actorB.textContent = 'Człowiek (B)';
+        goalB.textContent = 'Cel: pomóc Sędziemu C';
+        judgeQ.textContent = 'Turing: Co się stanie, gdy rolę osoby A przejmie maszyna? Czy Sędzia C odróżni Maszynę (A) od Człowieka (B)?';
+      }
+    }
+
+    // 9. Obsługa klawiatury oraz gestów dotykowych (swipe)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        changeSlide(-1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        showSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        showSlide(totalSlides - 1);
+      } else if (e.key === 'g' || e.key === 'G') {
+        toggleGridModal();
+      } else if (e.key === 'm' || e.key === 'M') {
+        toggleDrawer();
+      } else if (e.key === 't' || e.key === 'T') {
+        toggleTheme();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        document.getElementById('grid-modal').classList.add('hidden');
+        document.getElementById('drawer-overlay').classList.add('hidden');
+      }
+    });
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 60) {
+        if (diff > 0) changeSlide(1);
+        else changeSlide(-1);
+      }
+    }, { passive: true });
+
+    // Inicjalizacja po załadowaniu
+    window.onload = function () {
+      renderSteppedDrum();
+      renderTuringTape();
+      showSlide(0);
+    };
+  </script>
+</body>
+</html>
