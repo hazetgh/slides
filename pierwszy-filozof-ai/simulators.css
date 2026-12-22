@@ -1,5 +1,6 @@
-/* Styl dla głowicy Maszyny Turinga */
+/* Symulator maszyny Turinga */
 .tape-cell {
+  padding-inline: .125rem;
   transition: all 0.25s ease;
 }
 .tape-cell.active-cell {
@@ -23,7 +24,6 @@
 .idle-tooth { background: var(--border-hairline); }
 #drum-teeth-container .text-right { width: 13ch; white-space: nowrap; }
 #drum-gear-label { margin-left: .6rem; text-align: right; }
-.tape-cell { padding-inline: .125rem; }
 #turing-tape-container { gap: .2rem; }
 
 @media (max-width: 639px) {
@@ -33,7 +33,7 @@
   #tape-slide .grid-cols-8 { font-size: .6rem; }
   #tape-slide .tape-cell { font-size: .7rem; }
   #tape-slide .tape-cell:nth-child(-n+3) { font-size: .58rem; }
-  #tape-slide .grid-cols-3, [aria-label="Wybór podstawienia terminów w sylogizmie"] { grid-template-columns: 1fr; }
+  #tape-slide .grid-cols-3, #syllogism-presets { grid-template-columns: 1fr; }
 }
 
 @media (min-width: 1024px) {

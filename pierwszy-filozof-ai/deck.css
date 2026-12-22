@@ -5,6 +5,7 @@
   --text-muted: #52525B;
   --border-hairline: #E2DDD5;
   --color-accent: #C84B31;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 @media screen {
@@ -67,7 +68,7 @@ html, body {
 }
 
 /* Pasek postępu u góry ekranu */
-#top-progress-track {
+.hud-progress {
   position: fixed;
   top: 0;
   left: 0;
@@ -192,7 +193,7 @@ a:focus-visible, button:focus-visible {
   html { font-size: 14px; print-color-adjust: exact; }
   * { transition: none !important; }
   html, body, #presentation-viewport { display: block; width: auto; height: auto; min-height: 0; overflow: visible; }
-  #bottom-hud, #top-progress-track, #overview, #overview::backdrop, .no-print { display: none !important; }
+  #bottom-hud, #overview, #overview::backdrop, .no-print { display: none !important; }
   .slide {
     display: flex;
     height: 209mm;

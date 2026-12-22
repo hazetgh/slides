@@ -9,7 +9,7 @@ abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:und
 h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
 a{color:inherit;text-decoration:inherit}
 b,strong{font-weight:bolder}
-code,kbd,pre,samp{font-family:"JetBrains Mono", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}
+code,kbd,pre,samp{font-family:var(--font-mono, monospace);font-feature-settings:normal;font-variation-settings:normal;font-size:1em}
 small{font-size:80%}
 sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
 sub{bottom:-.25em}
@@ -186,7 +186,7 @@ img,video{max-width:100%;height:auto}
 .text-left{text-align:left}
 .text-center{text-align:center}
 .text-right{text-align:right}
-.font-mono{font-family:"JetBrains Mono", monospace}
+.font-mono{font-family:var(--font-mono, monospace)}
 .font-sans{font-family:"Plus Jakarta Sans", system-ui, sans-serif}
 .font-serif{font-family:"Cormorant Garamond", Georgia, serif}
 .text-2xl{font-size:1.5rem;line-height:2rem}

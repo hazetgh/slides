@@ -3,8 +3,10 @@
   if (!slides.length) return;
 
   document.body.insertAdjacentHTML('beforeend', `
-    <div id="top-progress-track" aria-hidden="true"><div id="top-progress-bar"></div></div>
     <nav id="bottom-hud" class="font-mono text-xs" aria-label="Nawigacja prezentacji">
+      <div id="top-progress-track" class="hud-progress" aria-hidden="true">
+        <div id="top-progress-bar"></div>
+      </div>
       <a href="/slides/" aria-label="Powrót do katalogu prezentacji" title="Katalog prezentacji">↩<span> /slides</span></a>
       <button id="open-list" aria-haspopup="dialog" aria-label="Spis slajdów" title="Spis slajdów (M)">☰<span> Spis slajdów</span></button>
       <span id="hud-counter" aria-live="polite" aria-atomic="true"></span>
