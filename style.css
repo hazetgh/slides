@@ -135,10 +135,38 @@ h1, h2, h3 {
   border-bottom: 1px solid rgba(0, 206, 255, 0.2);
 }
 
+.catalog-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.languages {
+  display: flex;
+  font-size: 0.85rem;
+}
+
+.languages > * {
+  padding: 0.5rem 0.75rem;
+}
+
+.languages a {
+  color: var(--dfs-electric-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.languages a:hover,
+.languages a:focus-visible {
+  color: var(--dfs-pure-white);
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
-  margin-bottom: 1.25rem;
   padding: 0.3rem 0.75rem;
   background: var(--bg-dark-surface);
   border: 1px solid var(--border-on-dark);

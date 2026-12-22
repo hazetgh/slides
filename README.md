@@ -1,6 +1,8 @@
 # slides
 
-[Katalog prezentacji naukowych Huberta Zembrowskiego](https://zembrowski.net/slides/). Katalog oraz podfoldery prezentacji zawierają statyczny HTML, CSS, JavaScript i lokalne fonty. Nie wymagają instalacji zależności ani kompilacji.
+[Prezentacje naukowe (PL)](https://zembrowski.net/slides/) · [Academic Presentations (EN)](https://zembrowski.net/slides/en/)
+
+Katalog prezentacji Huberta Zembrowskiego korzysta ze statycznego HTML, CSS, JavaScriptu i lokalnych fontów. Obie wersje językowe współdzielą `style.css`, `catalog.js` i `fonts/`. Bez JavaScriptu wszystkie karty i odnośniki językowe pozostają dostępne.
 
 ## Published decks
 
@@ -17,7 +19,7 @@ Jeśli folder repozytorium nazywa się `slides`, uruchom poniższe polecenie **z
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Otwórz [lokalny katalog](http://127.0.0.1:8000/slides/). Adresy `/` i `/en/` na serwerze produkcyjnym obsługuje osobna strona autora. Do pracy bez Internetu wystarczy lokalna kopia repozytorium i serwer HTTP.
+Otwórz lokalny katalog [po polsku](http://127.0.0.1:8000/slides/) lub [po angielsku](http://127.0.0.1:8000/slides/en/). Adresy `/` i `/en/` na serwerze produkcyjnym obsługuje osobna strona autora. Do pracy bez Internetu wystarczy lokalna kopia repozytorium i serwer HTTP.
 
 ## Nawigacja w wersjach PL i EN
 
@@ -28,7 +30,7 @@ Przy dodawaniu prezentacji zachowaj język użytkownika na całej trasie. Tytuł
 | PL | `/` | `/slides/` | `/slides/<slug>/` |
 | EN | `/en/` | `/slides/en/` | `/slides/<slug>/en/` |
 
-Adres `/slides/en/` jest docelową ścieżką angielskiego katalogu. Przed podłączeniem powrotu EN sprawdź, czy istnieje plik `en/index.html` w katalogu głównym repozytorium. Zmianę języka pozostaw użytkownikowi. Przełącznik PL/EN w prezentacji powinien zachowywać fragment `#slide-N`. Przy linkach do materiałów dostępnych tylko po polsku dodaj w angielskim interfejsie oznaczenie „Available in Polish only”.
+Edytuj polski katalog w `index.html`, a angielski w `en/index.html`. Zmianę języka pozostaw użytkownikowi. Przełącznik PL/EN w prezentacji zachowuje fragment `#slide-N`. Przy linkach do materiałów dostępnych tylko po polsku dodaj w angielskim interfejsie oznaczenie „Available in Polish only”.
 
 ## Sterowanie prezentacją
 

@@ -20,7 +20,7 @@
       <div id="top-progress-track" class="hud-progress" aria-hidden="true">
         <div id="top-progress-bar"></div>
       </div>
-      <a href="/slides/" aria-label="${ui.catalogue}" title="${ui.catalogue}">↩<span> /slides</span></a>
+      <a href="${en ? '/slides/en/' : '/slides/'}" aria-label="${ui.catalogue}" title="${ui.catalogue}">↩<span> ${en ? 'Slides' : 'Slajdy'}</span></a>
       <button id="open-list" aria-haspopup="dialog" aria-label="${ui.contents}" title="${ui.contents} (M)">☰<span> ${ui.contents}</span></button>
       <span id="hud-counter" aria-live="polite" aria-atomic="true"></span>
       <span id="hud-slide-title" class="font-sans truncate"></span>
