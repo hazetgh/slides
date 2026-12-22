@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Hubert Zembrowski — hazetgh.github.io/slides
-   Paleta i typografia spójna z hazetgh.github.io (IBM Plex Sans + IBM Plex Mono)
+   Hubert Zembrowski — zembrowski.net/slides/
+   IBM Plex Sans + IBM Plex Mono
    ========================================================================== */
 
 :root {
@@ -158,7 +158,7 @@ h1, h2, h3 {
   margin: 0 0 0.7rem;
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--dfs-electric-cyan);
@@ -183,7 +183,7 @@ h1, h2, h3 {
 }
 
 /* Filtry kategorii */
-.filter-bar {
+.filter-bar:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -217,7 +217,7 @@ h1, h2, h3 {
 /* Siatka kart prezentacji */
 .deck-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.15rem;
 }
 
@@ -307,7 +307,7 @@ h1, h2, h3 {
 
 .deck-cta {
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--dfs-historical-indigo);
 }
 

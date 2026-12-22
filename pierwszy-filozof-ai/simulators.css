@@ -1,0 +1,56 @@
+/* Styl dla głowicy Maszyny Turinga */
+.tape-cell {
+  transition: all 0.25s ease;
+}
+.tape-cell.active-cell {
+  border-color: var(--color-accent);
+  background-color: rgba(200, 75, 49, 0.12);
+  transform: translateY(-2px);
+}
+
+#drum-digit-buttons button {
+  background: var(--bg-paper);
+  border-color: var(--border-hairline);
+  min-height: 2rem;
+}
+
+#drum-digit-buttons button[aria-pressed="true"] {
+  color: var(--bg-paper);
+  background: var(--color-accent);
+  font-weight: 600;
+}
+
+.idle-tooth { background: var(--border-hairline); }
+#drum-teeth-container .text-right { width: 13ch; white-space: nowrap; }
+#drum-gear-label { margin-left: .6rem; text-align: right; }
+.tape-cell { padding-inline: .125rem; }
+#turing-tape-container { gap: .2rem; }
+
+@media (max-width: 639px) {
+  .digit-row { flex-direction: column; align-items: start; }
+  #drum-digit-buttons { grid-template-columns: repeat(5, 1fr); }
+  #drum-digit-buttons button { min-height: 40px; }
+  #tape-slide .grid-cols-8 { font-size: .6rem; }
+  #tape-slide .tape-cell { font-size: .7rem; }
+  #tape-slide .tape-cell:nth-child(-n+3) { font-size: .58rem; }
+  #tape-slide .grid-cols-3, [aria-label="Wybór podstawienia terminów w sylogizmie"] { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1024px) {
+  #drum-slide .digit-row { margin-bottom: .4rem; }
+  #drum-slide .digit-row > span { font-size: .75rem; }
+  #drum-slide > .my-auto { padding-block: .6rem; }
+  #drum-slide > .my-auto > :not(:first-child) { margin-top: .7rem; }
+  #drum-slide blockquote { padding: .75rem 1.1rem; }
+  #drum-slide blockquote p { font-size: 1.42rem; line-height: 1.22; }
+  #drum-slide blockquote footer { margin-top: .4rem; }
+  #drum-slide .grid-cols-1 { padding: .7rem; gap: 1rem; }
+  #drum-slide .grid-cols-1 > .bg-surface { padding: .7rem; }
+  #drum-teeth-container > div { line-height: 1.18; }
+  #drum-teeth-container > div + div { margin-top: 2px; }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1199px) {
+  #drum-slide { padding-inline: 1.6rem; }
+  #drum-slide blockquote p { font-size: 1.3rem; }
+}

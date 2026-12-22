@@ -8,9 +8,8 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23150D32'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%2300CEFF' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23FFFFFF'%3EHZ%3C/text%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://zembrowski.net/slides/">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +17,7 @@
 
   <header class="hero hero--compact">
     <div class="container">
-      <a class="back-link mono" href="/">&larr; hazetgh.github.io</a>
+      <a class="back-link mono" href="/">&larr; zembrowski.net</a>
       <p class="eyebrow">Wystąpienia · Sesje filozoficzne · Konferencje</p>
       <h1>Prezentacje naukowe</h1>
       <p class="bio">
@@ -30,7 +29,7 @@
 
   <main class="container">
     <section class="section" aria-label="Lista prezentacji">
-      <div class="filter-bar" role="toolbar" aria-label="Filtruj prezentacje według obszaru">
+      <div class="filter-bar" role="group" aria-label="Filtruj prezentacje według obszaru" hidden>
         <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
         <button class="filter-btn" type="button" data-filter="filozofia" aria-pressed="false">Filozofia</button>
         <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI / Informatyka</button>
@@ -39,13 +38,13 @@
 
       <div class="deck-grid" id="deck-grid">
         <!-- PREZENTACJA 1: Studencka Sesja Filozoficzna 16.11.2026 -->
-        <article class="deck-card" data-category="filozofia">
+        <article class="deck-card" data-category="filozofia ai">
           <div class="deck-meta">
             <span class="badge">Filozofia · Historia AI</span>
             <span class="mono">16.11.2026 · 11 slajdów</span>
           </div>
           <h2>
-            <a href="./ssfhz/">
+            <a href="./pierwszy-filozof-ai/">
               Od Organonu przez Calculemus! do maszyny uniwersalnej
             </a>
           </h2>
@@ -59,14 +58,13 @@
             Studencka Sesja Filozoficzna (prof. A. Andrzejuk) · WFCh UKSW &amp; Naukowe Towarzystwo Tomistyczne · Warszawa
           </p>
           <div class="deck-actions">
-            <a class="deck-cta mono" href="./ssfhz/">Otwórz prezentację &rarr;</a>
-            <!-- Usuń poniższą linijkę, jeśli nie dodajesz pliku ssfhz/plakat.pdf -->
-            <a class="deck-secondary mono" href="./ssfhz/plakat.pdf" target="_blank" rel="noopener">Plakat PDF</a>
+            <a class="deck-cta mono" href="./pierwszy-filozof-ai/">Otwórz prezentację &rarr;</a>
+            <a class="deck-secondary mono" href="./pierwszy-filozof-ai/plakat.pdf" target="_blank" rel="noopener">Plakat PDF</a>
           </div>
         </article>
 
         <!-- SZABLON KOLEJNEJ PREZENTACJI — skopiuj i odkomentuj przy kolejnym wystąpieniu
-        <article class="deck-card" data-category="filozofia">
+        <article class="deck-card" data-category="filozofia ai">
           <div class="deck-meta">
             <span class="badge">Filozofia · AI</span>
             <span class="mono">19.01.2027 · HTML</span>
@@ -87,7 +85,7 @@
         -->
       </div>
 
-      <p class="empty-state mono" id="empty-state" hidden>
+      <p class="empty-state mono" id="empty-state" role="status" hidden>
         Brak jeszcze opublikowanych prezentacji w tej kategorii.
       </p>
     </section>
@@ -96,7 +94,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span class="footer-signature">&copy; 2026 Hubert Zembrowski</span>
-      <a class="mono footer-link" href="/">hazetgh.github.io/slides</a>
+      <a class="mono footer-link" href="/">zembrowski.net</a>
     </div>
   </footer>
 
@@ -105,6 +103,7 @@
       const buttons = document.querySelectorAll('.filter-btn');
       const cards = document.querySelectorAll('.deck-card');
       const emptyState = document.getElementById('empty-state');
+      document.querySelector('.filter-bar').hidden = false;
 
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -118,7 +117,7 @@
           });
 
           cards.forEach((card) => {
-            const match = filter === 'all' || card.dataset.category === filter;
+            const match = filter === 'all' || card.dataset.category.split(/\s+/).includes(filter);
             card.hidden = !match;
             if (match) visibleCount += 1;
           });
