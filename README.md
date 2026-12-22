@@ -9,8 +9,6 @@
 
 Przełącznik EN lub PL prowadzi do tego samego slajdu w drugim języku. Obie wersje korzystają z tych samych lokalnych stylów, fontów i skryptów. Do pracy offline skopiuj cały folder `pierwszy-filozof-ai/` wraz z podfolderem `en/`.
 
-Dawny adres `/slides/ssfhz/` przekierowuje do prezentacji. Bezpośrednie odnośniki do plakatu należy kierować do `/slides/pierwszy-filozof-ai/plakat.pdf`.
-
 ## Podgląd lokalny
 
 Jeśli folder repozytorium nazywa się `slides`, uruchom poniższe polecenie **z jego katalogu nadrzędnego**. W ten sposób odnośnik powrotny z prezentacji prowadzi do właściwej ścieżki `/slides/`.
@@ -19,7 +17,18 @@ Jeśli folder repozytorium nazywa się `slides`, uruchom poniższe polecenie **z
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Otwórz [lokalny katalog](http://127.0.0.1:8000/slides/). Adres `/` na serwerze produkcyjnym obsługuje osobna strona autora. Do pracy bez Internetu wystarczy lokalna kopia repozytorium i serwer HTTP.
+Otwórz [lokalny katalog](http://127.0.0.1:8000/slides/). Adresy `/` i `/en/` na serwerze produkcyjnym obsługuje osobna strona autora. Do pracy bez Internetu wystarczy lokalna kopia repozytorium i serwer HTTP.
+
+## Nawigacja w wersjach PL i EN
+
+Przy dodawaniu prezentacji zachowaj język użytkownika na całej trasie. Tytuł i główny przycisk karty otwierają prezentację w języku katalogu. Przycisk powrotu w prezentacji prowadzi do katalogu w języku slajdów. Linki w nagłówku i stopce katalogu oraz na ostatnim slajdzie prowadzą do odpowiedniej wersji strony autora.
+
+| Język | Strona autora | Katalog | Prezentacja |
+| --- | --- | --- | --- |
+| PL | `/` | `/slides/` | `/slides/<slug>/` |
+| EN | `/en/` | `/slides/en/` | `/slides/<slug>/en/` |
+
+Adres `/slides/en/` jest docelową ścieżką angielskiego katalogu. Przed podłączeniem powrotu EN sprawdź, czy istnieje plik `en/index.html` w katalogu głównym repozytorium. Zmianę języka pozostaw użytkownikowi. Przełącznik PL/EN w prezentacji powinien zachowywać fragment `#slide-N`. Przy linkach do materiałów dostępnych tylko po polsku dodaj w angielskim interfejsie oznaczenie „Available in Polish only”.
 
 ## Sterowanie prezentacją
 
@@ -39,8 +48,9 @@ Na telefonie przesuń palcem w poziomie. Adres bieżącego slajdu zawiera fragme
 
 1. Utwórz podfolder w formacie `kebab-case`. Z `pierwszy-filozof-ai/` skopiuj do niego `fonts/`, `utilities.css`, `tailwind-LICENSE.txt`, `deck.css` i `deck.js`. Każda prezentacja ma własną kopię potrzebnych zasobów.
 2. Zapisz poniższy szablon jako `index.html`. Zastąp tekst przykładowy treścią wystąpienia i dodaj sekcje `.slide`. Klasa `active` powinna początkowo występować tylko przy pierwszym slajdzie. Nawigacja korzysta z `data-title` i kolejności sekcji.
-3. W głównym `index.html` dodaj kartę na podstawie istniejącego artykułu. Użyj odnośnika `./nazwa-folderu/` i jednej lub kilku kategorii oddzielonych spacjami, np. `data-category="filozofia ai"`. Dostępne kategorie to `filozofia`, `ai` i `seminaria`.
-4. Uzupełnij listę „Published decks”. Sprawdź odnośniki, filtry, gesty i klawiaturę, widoki 375 px oraz 1280 × 720 i wydruk każdej strony.
+3. Dla wersji angielskiej utwórz `<slug>/en/index.html`, ustaw `lang="en"` i użyj ścieżek `../` do wspólnych zasobów. W polskim szablonie poniżej zmień wówczas link końcowy na `https://zembrowski.net/en/`. W obu wersjach ustaw własny `canonical` i wzajemne odnośniki `hreflang`.
+4. Dodaj po jednej karcie w każdej dostępnej wersji katalogu. Główny odnośnik w katalogu PL ma postać `./<slug>/`, a w katalogu EN `../<slug>/en/`. Dostępne kategorie to `filozofia`, `ai` i `seminaria`. Kilka kategorii oddzielaj spacjami, np. `data-category="filozofia ai"`.
+5. Uzupełnij listę „Published decks”. Sprawdź każdą dostępną trasę z tabeli w obu kierunkach, w tym powrót po zmianie języka. Przetestuj filtry, gesty i klawiaturę, widoki 375 px oraz 1280 × 720 i wydruk każdej strony.
 
 ```html
 <!doctype html>
