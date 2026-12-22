@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Was the First Philosopher of Artificial Intelligence?</title>
+
+  <meta name="description" content="Aristotle, Leibniz and Turing at the Philosophical Origins of AI. Explore syllogisms, the stepped drum, a Turing machine and the imitation game.">
+  <meta property="og:title" content="Who Was the First Philosopher of Artificial Intelligence?">
+  <meta property="og:description" content="Aristotle, Leibniz and Turing at the Philosophical Origins of AI. Explore syllogisms, the stepped drum, a Turing machine and the imitation game.">
+  <meta property="og:url" content="https://zembrowski.net/slides/pierwszy-filozof-ai/en/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://zembrowski.net/slides/pierwszy-filozof-ai/en/">
+  <link rel="alternate" hreflang="pl" href="https://zembrowski.net/slides/pierwszy-filozof-ai/">
+  <link rel="alternate" hreflang="en" href="https://zembrowski.net/slides/pierwszy-filozof-ai/en/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23150D32'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%2300CEFF' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23FFFFFF'%3EHZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="../utilities.css">
+  <link rel="stylesheet" href="../deck.css">
+  <link rel="stylesheet" href="../simulators.css">
+  <script src="../simulators.js" defer></script>
+  <script src="../deck.js" defer></script>
+</head>
+<body>
+  <main id="presentation-viewport">
+
+    <section class="slide active px-6 pt-8 pb-24 md:px-16 md:pt-12 md:pb-24" data-title="Who Was the First Philosopher of Artificial Intelligence?">
+      <header class="flex items-center justify-between border-b border-hairline pb-4 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>01 / 11 — Introduction</span>
+        <span>Philosophy of mind · Logic · History of AI</span>
+      </header>
+
+      <div class="my-auto py-8 md:py-12 max-w-5xl">
+        <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-accent mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+          <span>Academic presentation</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] tracking-tight text-ink mb-8">
+          Who Was the First Philosopher of <span class="italic text-accent">Artificial Intelligence?</span>
+        </h1>
+
+        <div class="w-24 h-[1.5px] bg-accent mb-8"></div>
+
+        <p class="font-sans text-xl sm:text-2xl md:text-3xl font-light text-muted leading-relaxed max-w-4xl">
+          Aristotle, Leibniz and Turing at the Philosophical Origins of AI
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-hairline inline-flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">Presented by</span>
+          <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Hubert Zembrowski</span>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0">
+          <div class="sm:pr-8 sm:border-r border-hairline">
+            <span class="font-mono text-xs text-accent font-medium block mb-1">4th century BCE · Stagira / Athens</span>
+            <span class="font-serif text-xl font-semibold text-ink block">Aristotle</span>
+            <span class="font-sans text-xs text-muted">The syllogism and the search for means</span>
+          </div>
+          <div class="sm:px-8 sm:border-r border-hairline">
+            <span class="font-mono text-xs text-accent font-medium block mb-1">17th–18th centuries · Leipzig / Hanover</span>
+            <span class="font-serif text-xl font-semibold text-ink block">Gottfried Wilhelm Leibniz</span>
+            <span class="font-sans text-xs text-muted">An alphabet of thought and the mill argument</span>
+          </div>
+          <div class="sm:pl-8">
+            <span class="font-mono text-xs text-accent font-medium block mb-1">20th century · Cambridge / Manchester</span>
+            <span class="font-serif text-xl font-semibold text-ink block">Alan Turing</span>
+            <span class="font-sans text-xs text-muted">The universal machine and the imitation game</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-12 md:pb-24" data-title="Can reasoning be reduced to computation?">
+      <header class="flex items-center justify-between border-b border-hairline pb-4 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>02 / 11 — The central question</span>
+        <span>Three ways to approach the problem</span>
+      </header>
+
+      <div class="my-auto py-12 flex flex-col justify-center">
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-accent mb-6">
+          From syllogisms to language models
+        </p>
+
+        <blockquote class="border-l-2 border-accent pl-6 sm:pl-10 py-4 max-w-5xl">
+          <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.12]">
+            Can reasoning be reduced to computation?
+          </h2>
+        </blockquote>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl pt-8 border-t border-hairline">
+          <div>
+            <span class="font-mono text-xs text-accent block mb-1">01 · Form</span>
+            <p class="text-sm text-muted leading-relaxed">
+              Can we tell whether an argument is valid from its form alone?
+            </p>
+          </div>
+          <div>
+            <span class="font-mono text-xs text-accent block mb-1">02 · Calculation</span>
+            <p class="text-sm text-muted leading-relaxed">
+              Could we break ideas down into simple symbols and calculate with them as we do with numbers?
+            </p>
+          </div>
+          <div>
+            <span class="font-mono text-xs text-accent block mb-1">03 · Meaning</span>
+            <p class="text-sm text-muted leading-relaxed">
+              If a machine follows every step of a procedure correctly, does it understand what it is doing?
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-4 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Three questions about AI that have roots in the history of philosophy</span>
+        <span>Slide 02 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Aristotle and the syllogism">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>03 / 11 — Aristotle and the syllogism</span>
+        <span>Prior Analytics · Barbara (AAA)</span>
+      </header>
+
+      <div class="my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-block font-mono text-xs uppercase tracking-widest text-accent">
+            I. The beginnings of formal logic
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Aristotle <span class="italic font-normal text-muted">and the syllogism</span>
+          </h2>
+
+          <ul class="space-y-3.5 text-sm sm:text-base leading-relaxed text-ink pt-2">
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">01</span>
+              <span>
+                In the <em>Prior Analytics</em>, Aristotle uses letters to stand for terms. <strong>If every B is an A and every C is a B, then every C must be an A.</strong>
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">02</span>
+              <span>
+                Medieval logicians called this pattern <strong>Barbara</strong>. The three vowels stand for three universal affirmative propositions (<code class="font-mono text-xs">A–A–A</code>).
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">03</span>
+              <span class="font-serif italic text-lg sm:text-xl">
+                All humans are mortal. All Greeks are human. Therefore, all Greeks are mortal.
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline border-b border-hairline pb-3">
+              <span class="font-mono text-xs text-accent shrink-0">04</span>
+              <span>
+                Suppose you have never heard of the Greeks. You can still tell that if both premises are true, the conclusion must be true.
+              </span>
+            </li>
+            <li class="flex gap-3.5 items-baseline">
+              <span class="font-mono text-xs text-accent shrink-0">05</span>
+              <span class="bg-surface p-3 rounded border-l-2 border-accent block w-full">
+                <strong class="font-semibold text-accent uppercase font-mono text-xs block mb-1">Why this matters for AI</strong>
+                A program can check the form of an inference without knowing what the terms refer to.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface border border-hairline p-5 sm:p-6 rounded">
+          <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent font-medium">
+              Try the same argument with different terms
+            </span>
+            <span class="font-mono text-[11px] text-muted">C ⊆ B ⊆ A</span>
+          </div>
+
+          <p class="text-xs text-muted mb-3">
+            Change the <strong>major (A), middle (B) and minor (C)</strong> terms. Which part of the argument stays the same?
+          </p>
+
+          <div id="syllogism-presets" class="grid grid-cols-3 gap-1.5 mb-4" role="group" aria-label="Choose terms for the syllogism">
+            <button
+              type="button"
+              onclick="updateSyllogism(0)"
+              id="syl-btn-0" aria-pressed="true"
+              class="syl-btn px-2.5 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition"
+            >
+              1. Greeks / humans
+            </button>
+            <button
+              type="button"
+              onclick="updateSyllogism(1)"
+              id="syl-btn-1" aria-pressed="false"
+              class="syl-btn px-2.5 py-2 text-xs font-mono border border-hairline bg-paper text-ink hover:border-accent rounded transition"
+            >
+              2. Athenians / Greeks
+            </button>
+            <button
+              type="button"
+              onclick="updateSyllogism(2)"
+              id="syl-btn-2" aria-pressed="false"
+              class="syl-btn px-2.5 py-2 text-xs font-mono border border-hairline bg-paper text-ink hover:border-accent rounded transition"
+            >
+              3. Barbara in symbols
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-4 font-mono text-xs">
+            <div class="bg-paper border border-hairline p-2 rounded">
+              <span class="text-muted block text-[10px]">A (major)</span>
+              <span id="syl-var-a" class="font-semibold text-ink">mortals</span>
+            </div>
+            <div class="bg-paper border border-hairline p-2 rounded">
+              <span class="text-muted block text-[10px]">B (middle)</span>
+              <span id="syl-var-b" class="font-semibold text-ink">humans</span>
+            </div>
+            <div class="bg-paper border border-hairline p-2 rounded">
+              <span class="text-muted block text-[10px]">C (minor)</span>
+              <span id="syl-var-c" class="font-semibold text-accent">Greeks</span>
+            </div>
+          </div>
+
+          <div class="bg-paper border border-hairline p-4 rounded space-y-2.5 font-serif text-lg">
+            <div class="flex justify-between items-baseline gap-2">
+              <span class="font-mono text-[11px] text-muted uppercase shrink-0">Premise 1 (B ⊆ A)</span>
+              <span id="syl-prem-1" class="text-right">All <strong>humans</strong> are <strong>mortal</strong>.</span>
+            </div>
+            <div class="flex justify-between items-baseline gap-2">
+              <span class="font-mono text-[11px] text-muted uppercase shrink-0">Premise 2 (C ⊆ B)</span>
+              <span id="syl-prem-2" class="text-right">All <strong class="text-accent">Greeks</strong> are <strong>human</strong>.</span>
+            </div>
+            <div class="border-t border-hairline my-2"></div>
+            <div class="flex justify-between items-baseline gap-2 font-semibold">
+              <span class="font-mono text-[11px] text-accent uppercase shrink-0">Conclusion ∴ (C ⊆ A)</span>
+              <span id="syl-conc" class="text-right">All <strong class="text-accent">Greeks</strong> are <strong>mortal</strong>.</span>
+            </div>
+          </div>
+
+          <div class="mt-3 px-3 py-2 bg-paper border border-hairline rounded flex items-center justify-between text-[11px] font-mono">
+            <span class="text-muted">Class inclusion</span>
+            <span id="syl-scope-diagram" class="text-ink font-medium">
+              [A: mortals ⊇ [B: humans ⊇ <strong class="text-accent">[C: Greeks]</strong>]]
+            </span>
+          </div>
+
+          <p id="syl-note" class="mt-3 text-xs font-mono text-muted leading-relaxed">
+            Every member of C belongs to B, and every member of B belongs to A.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Aristotle, <a href="https://classics.mit.edu/Aristotle/prior.1.i.html">Prior Analytics I.4</a>, 25b–26a, trans. A. J. Jenkinson</span>
+        <span>Slide 03 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Aristotle on means and ends">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>04 / 11 — Aristotle and practical reasoning</span>
+        <span>Nicomachean Ethics III.3, 1112b</span>
+      </header>
+
+      <div class="my-auto py-4 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+            I. How we solve problems
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Aristotle <span class="italic font-normal text-muted">on means and ends</span>
+          </h2>
+        </div>
+
+        <blockquote class="bg-surface border-l-2 border-accent p-5 sm:p-6 rounded-r">
+          <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-ink leading-relaxed">
+            “We deliberate not about ends but about means.”
+          </p>
+          <footer class="font-mono text-xs text-muted mt-3">
+            — Aristotle, <a href="https://classics.mit.edu/Aristotle/nicomachaen.3.iii.html"><em>Nicomachean Ethics</em> III.3</a>, 1112b, trans. W. D. Ross
+          </footer>
+        </blockquote>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
+          <div class="lg:col-span-5 space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
+              From practical reasoning to AI planning
+            </h3>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              A physician starts with a goal and works back to a possible treatment. This resembles <strong class="font-semibold text-accent">means–ends analysis</strong> in the early AI program General Problem Solver. The program compares a current state with a goal and looks for an action that reduces the difference.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface border border-hairline p-4 sm:p-5 rounded">
+            <div class="mb-3 text-[11px] font-mono text-muted uppercase tracking-wider">
+              <span>Planning a journey · Work backwards from the destination to the first action</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+
+              <div class="bg-paper border border-accent p-3.5 rounded flex flex-col justify-between relative">
+                <span class="font-mono text-[10px] uppercase text-accent">1. Begin with the end</span>
+                <div class="my-2">
+                  <div class="font-serif text-lg font-semibold text-ink">Goal (G)</div>
+                  <div class="text-xs text-muted mt-0.5">Arrive in Athens by noon</div>
+                </div>
+                <div class="font-mono text-[11px] text-accent">How can I get there? →</div>
+              </div>
+
+              <div class="bg-paper border border-hairline p-3.5 rounded flex flex-col justify-between">
+                <span class="font-mono text-[10px] uppercase text-muted">2. Identify subgoals</span>
+                <div class="my-2">
+                  <div class="font-serif text-lg font-semibold text-ink">Means (M₁, M₂)</div>
+                  <div class="text-xs text-muted mt-0.5">Take the train. Get a ticket.</div>
+                </div>
+                <div class="font-mono text-[11px] text-muted">What does that require? →</div>
+              </div>
+
+              <div class="bg-paper border border-hairline p-3.5 rounded flex flex-col justify-between">
+                <span class="font-mono text-[10px] uppercase text-muted">3. Find an action</span>
+                <div class="my-2">
+                  <div class="font-serif text-lg font-semibold text-ink">First step (A₀)</div>
+                  <div class="text-xs text-muted mt-0.5">Check the timetable</div>
+                </div>
+                <div class="font-mono text-[11px] text-accent">← Last in planning, first in action</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>A modern example of the order of discovery in Aristotle’s account of deliberation</span>
+        <span>Slide 04 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Leibniz and the alphabet of thought">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>05 / 11 — Leibniz and the alphabet of thought</span>
+        <span>Dissertatio de arte combinatoria (1666)</span>
+      </header>
+
+      <div class="my-auto py-6">
+        <div class="mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-2">
+            II. Representing knowledge in symbols
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Leibniz <span class="italic font-normal text-muted">and the alphabet of thought</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <article class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-3">
+                <span>01 · A universal language</span>
+                <span>1666</span>
+              </div>
+              <h3 class="font-serif italic text-2xl font-semibold text-ink mb-3">
+                Characteristica universalis
+              </h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                What if thinkers in different fields could express their ideas in a single, unambiguous notation? Leibniz called this proposed language the <em>characteristica universalis</em>.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-xs text-muted">
+              One notation across disciplines
+            </div>
+          </article>
+
+          <article class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-3">
+                <span>02 · Simple concepts</span>
+                <span>PRIMITIVA</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+                The atoms of thought
+              </h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Start with a complex concept. Break it down until you reach <strong>primitive concepts</strong> that cannot be analysed further. Assign a symbol to each.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-xs text-muted">
+              A complex concept combines simpler ones
+            </div>
+          </article>
+
+          <article class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-3">
+                <span>03 · A logical calculus</span>
+                <span>RULES</span>
+              </div>
+              <h3 class="font-serif italic text-2xl font-semibold text-ink mb-3">
+                Calculus ratiocinator
+              </h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Once ideas have a symbolic form, explicit operations could reveal whether a conclusion follows. Leibniz hoped that calculation could settle at least some disputes.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-xs text-muted">
+              Reasoning by operations on symbols
+            </div>
+          </article>
+        </div>
+
+        <div class="border border-hairline bg-paper p-4 rounded flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+          <span class="text-muted uppercase tracking-wider">A schematic example</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 bg-surface border border-hairline rounded">Primitive concept α</span>
+            <span class="text-accent">+</span>
+            <span class="px-2.5 py-1 bg-surface border border-hairline rounded">Primitive concept β</span>
+            <span class="text-accent">→</span>
+            <span class="px-2.5 py-1 bg-surface border border-accent text-accent rounded font-semibold">Compound concept (α · β)</span>
+            <span class="text-accent">→</span>
+            <span class="px-2.5 py-1 bg-surface border border-hairline rounded">Check the inference</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>G. W. Leibniz, Dissertatio de arte combinatoria (1666) · <a href="https://plato.stanford.edu/entries/leibniz-mind/">Language and mind, §3</a></span>
+        <span>Slide 05 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" id="drum-slide" data-title="Leibniz and the stepped drum">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>06 / 11 — Leibniz and the art of calculation</span>
+        <span>The Art of Discovery (1685) · The stepped drum</span>
+      </header>
+
+      <div class="my-auto py-4 space-y-5">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+            II. Mechanising arithmetic
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Leibniz’s <span class="italic font-normal text-accent" lang="la">Calculemus!</span>
+          </h2>
+        </div>
+
+        <blockquote class="bg-surface border-l-2 border-accent p-5 sm:p-6 rounded-r">
+          <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-ink leading-relaxed">
+            “…when there are disputes among persons, we can simply say: <span class="not-italic font-semibold text-accent">Let us calculate</span>, without further ado, and see who is right”
+          </p>
+          <footer class="font-mono text-xs text-muted mt-3">
+            — G. W. Leibniz, <em>The Art of Discovery</em> (1685), in P. P. Wiener, ed., <em>Leibniz: Selections</em>, p. 51
+          </footer>
+        </blockquote>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border border-hairline bg-paper p-5 rounded">
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-accent">
+              From a digit to a movement
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink">
+              The stepped reckoner
+            </h3>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Leibniz wanted to settle disputes by calculation. His stepped drum shows how to mechanise one small part of that ambition. Each turn adds the selected digit. <strong>Repeated addition gives multiplication.</strong>
+            </p>
+            <div class="pt-2 border-t border-hairline text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-mono uppercase block mb-0.5">How it works</strong>
+              The drum has nine teeth of increasing length. Setting the digit to <strong>N</strong> puts the receiving gear in the path of exactly <strong>N</strong> teeth. Select 4 and turn the crank three times. The counter should read 12.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface p-4 rounded border border-hairline">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-hairline pb-2.5 mb-3">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-accent font-semibold block">
+                  Stepped drum simulator (Staffelwalze)
+                </span>
+                <span class="text-[11px] text-muted">Choose a digit from 0 to 9, then turn the crank.</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="crankSteppedDrum()"
+                  class="px-3 py-1.5 text-xs font-mono uppercase bg-accent text-white rounded hover:opacity-90 transition font-medium"
+                >
+                  ↻ Turn the crank once
+                </button>
+                <button
+                  type="button"
+                  onclick="resetSteppedDrum()"
+                  class="px-2.5 py-1.5 text-xs font-mono uppercase border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="digit-row flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-muted shrink-0">Selected digit (N)</span>
+              <div id="drum-digit-buttons" role="group" aria-label="Select a digit" class="grid grid-cols-10 gap-1 w-full max-w-md">
+
+              </div>
+            </div>
+
+            <div class="bg-paper border border-hairline p-3 rounded relative">
+              <div class="flex justify-between items-center text-[10px] font-mono text-muted mb-1.5">
+                <span>Nine teeth on the drum</span>
+                <span id="drum-gear-label" class="text-accent font-semibold">Digit 4 · 4 of 9 teeth engaged</span>
+              </div>
+
+              <div id="drum-teeth-container" class="space-y-1 py-1">
+
+              </div>
+            </div>
+
+            <div class="mt-3 grid grid-cols-3 gap-2 font-mono text-xs">
+              <div class="bg-paper border border-hairline p-2 rounded">
+                <span class="text-[10px] text-muted block">DIGIT</span>
+                <span id="drum-stat-digit" class="text-sm font-bold text-ink">4</span>
+              </div>
+              <div class="bg-paper border border-hairline p-2 rounded">
+                <span class="text-[10px] text-muted block">TURNS</span>
+                <span id="drum-stat-turns" class="text-sm font-bold text-ink">0</span>
+              </div>
+              <div class="bg-paper border border-accent p-2 rounded">
+                <span class="text-[10px] text-accent block">TOTAL</span>
+                <span id="drum-stat-total" role="status" class="text-sm font-bold text-accent">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Quotation via the <a href="https://plato.stanford.edu/entries/leibniz-mind/">Stanford Encyclopedia of Philosophy, “Leibniz’s Philosophy of Mind,” §3</a></span>
+        <span>Slide 06 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Leibniz’s mill argument">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>07 / 11 — Leibniz’s mill argument</span>
+        <span>Monadology (1714), §17 · Thought experiment</span>
+      </header>
+
+      <div class="my-auto py-6 space-y-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-2">
+            II. The limits of mechanical explanation
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            Inside <span class="italic font-normal text-muted">Leibniz’s mill</span>
+          </h2>
+        </div>
+
+        <blockquote class="bg-surface border-l-2 border-accent p-6 sm:p-8 rounded-r">
+          <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-ink leading-relaxed">
+            “In imagining that there is a machine whose construction would enable it to think, to sense, and to have perception, one could conceive it enlarged while retaining the same proportions, so that one could enter into it, just like into a windmill.”
+          </p>
+          <footer class="font-mono text-xs text-muted mt-4">
+            — G. W. Leibniz, <a href="https://plato.stanford.edu/entries/leibniz-mind/"><em>Monadology</em> (1714), §17</a>, trans. R. Ariew and D. Garber, <em>Philosophical Essays</em>, p. 215
+          </footer>
+        </blockquote>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="border border-hairline bg-paper p-6 rounded">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent block mb-2">
+              The thought experiment
+            </span>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-2">
+              What would we see inside?
+            </h3>
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              We could watch each part push another. Leibniz argues that no such observation would explain how the machine perceives anything.
+            </p>
+          </div>
+
+          <div class="border border-accent bg-surface p-6 rounded">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent block mb-2">
+              A question for cognitive science
+            </span>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-2">
+              What would count as an explanation?
+            </h3>
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              Suppose we could trace every step of information processing in a machine. Would that explain what it feels like to perceive something?
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Related questions today · The hard problem of consciousness and Searle’s Chinese room</span>
+        <span>Slide 07 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" id="tape-slide" data-title="Turing and the universal machine">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>08 / 11 — Alan Turing and computation</span>
+        <span>On Computable Numbers (1936) · The universal machine</span>
+      </header>
+
+      <div class="my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+              III. A mathematical account of computation
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+              Alan Turing <span class="italic font-normal text-muted">and the universal machine</span>
+            </h2>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <div class="border-l-2 border-hairline pl-4 py-1">
+              <span class="font-mono text-xs text-accent uppercase block mb-1">01 · A model of computation</span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Imagine a tape of unbounded length, divided into cells. A head reads and writes symbols. A finite table of rules tells the machine what to do next.
+              </p>
+            </div>
+
+            <div class="border-l-2 border-hairline pl-4 py-1">
+              <span class="font-mono text-xs text-accent uppercase block mb-1">02 · A program as data</span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                The instructions for one machine can themselves be written as a string of symbols. Another machine can read that description from its tape.
+              </p>
+            </div>
+
+            <div class="border-l-2 border-accent pl-4 py-2 bg-surface rounded-r">
+              <span class="font-mono text-xs text-accent uppercase font-semibold block mb-1">03 · Universality</span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed font-medium">
+                A universal machine can simulate any Turing machine given its description and input. The example here runs one fixed program on five data cells.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-surface border border-hairline p-5 sm:p-6 rounded">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3 mb-3">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-accent block font-semibold">
+                Turing machine simulator
+              </span>
+              <span class="text-xs text-muted">▲ marks the head. Try one step and watch D2 change.</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button
+                type="button"
+                onclick="stepTuringProgram()"
+                class="px-3 py-1.5 text-xs font-mono uppercase bg-accent text-white rounded hover:opacity-90 transition font-medium"
+              >
+                Run one step
+              </button>
+              <button
+                type="button"
+                onclick="resetTuringMachine()"
+                class="px-2.5 py-1.5 text-xs font-mono uppercase border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-3 font-mono text-xs">
+            <button
+              type="button"
+              onclick="manualTuringMove(-1)"
+              class="px-2.5 py-1.5 border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+            >
+              ← Move left (L)
+            </button>
+            <button
+              type="button"
+              onclick="flipTuringBit()"
+              class="px-2.5 py-1.5 border border-hairline bg-paper text-accent font-semibold rounded hover:border-accent transition"
+            >
+              ✎ Flip bit (0 ↔ 1)
+            </button>
+            <button
+              type="button"
+              onclick="manualTuringMove(1)"
+              class="px-2.5 py-1.5 border border-hairline bg-paper text-ink rounded hover:border-accent transition"
+            >
+              Move right (R) →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-8 gap-1.5 text-[10px] font-mono text-muted mb-1 text-center">
+            <div class="col-span-3 border-b border-accent pb-0.5 text-accent">CURRENT RULES</div>
+            <div class="col-span-5 border-b border-hairline pb-0.5">DATA CELLS</div>
+          </div>
+
+          <div id="turing-tape-container" class="grid grid-cols-8 gap-1.5 my-2.5 font-mono text-sm">
+
+          </div>
+
+          <div class="bg-paper border border-hairline p-3 rounded mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+            <div>
+              <span class="text-muted block text-[10px]">STATE AND POSITION</span>
+              <span id="tm-state-label" class="text-accent font-semibold">State q₀ · Cell D2</span>
+            </div>
+            <div>
+              <span class="text-muted block text-[10px]">LAST ACTION</span>
+              <span id="tm-action-label" role="status" class="text-ink">Ready to move left (←) or right (→)</span>
+            </div>
+          </div>
+
+          <p class="mt-2.5 text-[11px] font-mono text-muted">
+            Each step flips the bit. In q₀, a 1 sends the head right. A 0 sends it left and switches to q₁. In q₁, a 1 sends it left and a 0 sends it right. Both return to q₀. A move beyond D1–D5 stops the step before it writes.
+          </p>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>A. M. Turing, <em>On Computable Numbers, with an Application to the Entscheidungsproblem</em> (1936), §§1, 6</span>
+        <span>Slide 08 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Turing and the imitation game">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>09 / 11 — Alan Turing and the imitation game</span>
+        <span>Mind (1950) · Computing Machinery and Intelligence</span>
+      </header>
+
+      <div class="my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+              III. Testing intelligent behaviour
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+              Alan Turing <span class="italic font-normal text-muted">and the imitation game</span>
+            </h2>
+          </div>
+
+          <div class="space-y-3.5 text-sm sm:text-base text-ink leading-relaxed pt-1">
+            <div class="bg-surface border-l-2 border-accent p-4 rounded-r">
+              Turing opens his 1950 paper in <em>Mind</em> with a question.<strong class="font-serif italic text-xl block mt-1 text-accent">“I propose to consider the question, ‘Can machines think?’”</strong>
+            </div>
+
+            <div class="border-b border-hairline pb-3">
+              <strong class="font-mono text-xs uppercase text-accent block mb-1">The original game</strong>
+              An interrogator (C) exchanges written messages with a man (A) and a woman (B). A tries to mislead C about their identities. B tries to help.
+            </div>
+
+            <div class="border-b border-hairline pb-3">
+              <strong class="font-mono text-xs uppercase text-accent block mb-1">Turing’s substitution</strong>
+              <strong>“What will happen when a machine takes the part of A in this game?”</strong> Turing asks how often C would err in each version. The familiar Turing test asks C to identify the machine.
+            </div>
+
+            <div>
+              <strong class="font-mono text-xs uppercase text-accent block mb-1">A prediction in 1950</strong>
+              Turing predicted that in about fifty years an average interrogator would have at most a <strong class="font-mono text-accent">70% chance</strong> of a correct identification after five minutes of questioning.
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface border border-hairline p-5 sm:p-6 rounded">
+          <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
+              Compare the two tasks
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mb-5">
+            <button
+              type="button"
+              id="turing-mode-human" aria-pressed="true"
+              onclick="setImitationMode('human')"
+              class="px-3 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition"
+            >
+              1. Original game
+            </button>
+            <button
+              type="button"
+              id="turing-mode-machine" aria-pressed="false"
+              onclick="setImitationMode('machine')"
+              class="px-3 py-2 text-xs font-mono border border-hairline bg-paper text-ink rounded transition"
+            >
+              2. Human or machine?
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+
+              <div id="room-a-box" class="bg-paper border-2 border-accent p-3.5 rounded text-center">
+                <span class="font-mono text-xs text-accent font-bold block">PLAYER A</span>
+                <span id="room-a-actor" class="font-serif text-xl font-semibold text-ink block my-1">Man (A)</span>
+                <span id="room-a-goal" class="font-mono text-[11px] text-muted block">Aim to mislead C</span>
+              </div>
+
+              <div class="bg-paper border border-hairline p-3.5 rounded text-center">
+                <span class="font-mono text-xs text-muted font-bold block">PLAYER B</span>
+                <span id="room-b-actor" class="font-serif text-xl font-semibold text-ink block my-1">Woman (B)</span>
+                <span id="room-b-goal" class="font-mono text-[11px] text-muted block">Help C identify the players</span>
+              </div>
+            </div>
+
+            <div class="border-y border-dashed border-hairline py-2 text-center font-mono text-[11px] text-muted">
+              ↕ SEPARATE ROOMS · WRITTEN MESSAGES ONLY ↕
+            </div>
+
+            <div class="bg-paper border border-hairline p-4 rounded text-center">
+              <span class="font-mono text-xs uppercase text-accent font-semibold block">INTERROGATOR (C)</span>
+              <p id="judge-question" class="font-sans text-xs text-muted mt-1">
+                Which correspondent is the man and which is the woman? Decide from their written replies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>A. M. Turing, <a href="https://www.csee.umbc.edu/courses/471/papers/turing.html">“Computing Machinery and Intelligence”</a>, <em>Mind</em> (1950), §§1, 6</span>
+        <span>Slide 09 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="From explicit rules to language models">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>10 / 11 — Three ways to study AI</span>
+        <span>Symbolic logic · Computation · Language models</span>
+      </header>
+
+      <div class="my-auto py-6">
+        <div class="mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-2">
+            IV. What changes with learned models?
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
+            From explicit rules to <span class="italic font-normal text-muted">language models</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-4">
+                <span>01 · Logic</span>
+                <span>RULES</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-4">
+                Aristotle and Leibniz
+              </h3>
+              <p class="text-base text-ink leading-relaxed">
+                A proof makes the steps of an argument explicit. For the Greek example, we can check <strong>exactly which premises entail the conclusion</strong>.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline font-mono text-xs text-muted">
+              Deduction · Syllogisms · Logical calculi
+            </div>
+          </div>
+
+          <div class="bg-surface border border-hairline p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-4">
+                <span>02 · Computation</span>
+                <span>PROGRAMS</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-4">
+                Turing
+              </h3>
+              <p class="text-base text-ink leading-relaxed">
+                A <strong>universal machine</strong> can execute a description of a procedure. The <strong>imitation game</strong> asks what an observer can infer from a machine’s replies.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline font-mono text-xs text-muted">
+              Computability · Observable behaviour
+            </div>
+          </div>
+
+          <div class="bg-surface border-2 border-accent p-6 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-accent mb-4">
+                <span>03 · Statistical learning</span>
+                <span>PATTERNS</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-4">
+                Large language models
+              </h3>
+              <p class="text-base text-ink leading-relaxed">
+                During training, a language model <strong class="font-semibold text-accent">learns patterns from data</strong>. Given “All Greeks are …”, a model can assign a high probability to “mortal”. What would show that it followed the argument?
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline font-mono text-xs text-muted">
+              Neural networks · Next-token prediction
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>The same sentence can be the conclusion of a proof or a likely continuation of a text.</span>
+        <span>Slide 10 of 11</span>
+      </footer>
+    </section>
+
+    <section class="slide px-6 pt-8 pb-24 md:px-16 md:pt-10 md:pb-24" data-title="Who came first?">
+      <header class="flex items-center justify-between border-b border-hairline pb-3 text-xs font-mono uppercase tracking-widest text-muted">
+        <span>11 / 11 — Conclusions and open questions</span>
+        <span>A history of ideas across 2,300 years</span>
+      </header>
+
+      <div class="my-auto py-4 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
+            V. Returning to the title question
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight mb-2">
+            Who came first?
+          </h2>
+          <p class="font-serif italic text-xl sm:text-2xl text-muted">
+            If we trace AI back to formal inference, Aristotle comes first among these three. If we start with a test for machine intelligence, the answer is Turing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface border border-hairline p-5 rounded">
+            <span class="font-mono text-xs text-accent block mb-1">01 · ARISTOTLE</span>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              <strong>What makes an inference valid?</strong> Aristotle showed how its form can carry us from premises to a conclusion.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-hairline p-5 rounded">
+            <span class="font-mono text-xs text-accent block mb-1">02 · LEIBNIZ</span>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              <strong>Can reasoning become calculation?</strong> Leibniz proposed a symbolic language and explored the limits of mechanical explanation.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-hairline p-5 rounded">
+            <span class="font-mono text-xs text-accent block mb-1">03 · TURING</span>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              <strong>Can machines think?</strong> Turing defined a general model of computation and proposed a way to test behaviour.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-hairline pt-5 space-y-4">
+          <div class="font-mono text-xs uppercase tracking-widest text-accent">
+            Questions for discussion
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="border-l-2 border-accent pl-5 py-2 bg-surface rounded-r">
+              <span class="font-mono text-xs text-muted uppercase block mb-1">Question 1</span>
+              <p class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                What would convince you that a fluent chatbot understands the words it uses?
+              </p>
+            </div>
+
+            <div class="border-l-2 border-accent pl-5 py-2 bg-surface rounded-r">
+              <span class="font-mono text-xs text-muted uppercase block mb-1">Question 2</span>
+              <p class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                Could processing symbols and linguistic patterns alone be enough for understanding? What else might be needed?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-3 flex justify-between items-center text-xs font-mono text-muted">
+        <span>Thank you · <a href="https://zembrowski.net/">zembrowski.net</a></span>
+        <span>Slide 11 of 11</span>
+      </footer>
+    </section>
+
+  </main>
+</body>
+</html>

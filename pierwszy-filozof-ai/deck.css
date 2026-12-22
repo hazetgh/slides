@@ -125,6 +125,7 @@ a:focus-visible, button:focus-visible {
 #bottom-hud :is(a, button):hover, #overview button:hover { border-color: var(--color-accent); }
 #hud-slide-title { flex: 1; font-weight: 500; }
 #hud-counter { color: var(--text-muted); }
+#bottom-hud #switch-language { font-weight: 600; color: var(--color-accent); }
 #bottom-hud button:disabled { opacity: .45; cursor: default; }
 #bottom-hud #btn-next, #overview button[aria-current] {
   background: var(--color-accent);
@@ -158,19 +159,20 @@ a:focus-visible, button:focus-visible {
   .slide { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   #bottom-hud :is(button, a) span { display: none; }
   #bottom-hud { padding-inline: .5rem; gap: .2rem; }
   #bottom-hud :is(button, a):where(:not([hidden])) {
     display: grid;
     place-items: center;
-    width: clamp(34px, 11vw, 46px);
+    width: clamp(30px, 10vw, 46px);
     min-height: 42px;
     padding: 0;
     font-size: 1.15rem;
   }
   #bottom-hud #open-grid, #bottom-hud #print-deck { display: none; }
   #hud-counter { font-size: .7rem; }
+  #bottom-hud #switch-language { font-size: .8rem; }
 }
 
 @media (max-width: 600px) {

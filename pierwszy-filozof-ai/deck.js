@@ -2,33 +2,59 @@
   const slides = [...document.querySelectorAll('.slide')];
   if (!slides.length) return;
 
+  const en = document.documentElement.lang === 'en';
+  const ui = en ? {
+    navigation: 'Presentation navigation', catalogue: 'Slide catalogue', contents: 'Contents',
+    previous: 'Previous', next: 'Next', grid: 'Grid', print: 'Print / PDF',
+    dark: 'Dark mode', theme: 'Theme', fullscreen: 'Full screen', close: 'Close',
+    of: 'of', all: 'All slides', space: 'Space', slides: 'Slides', switchTo: 'Switch to Polish',
+  } : {
+    navigation: 'Nawigacja prezentacji', catalogue: 'Katalog prezentacji', contents: 'Spis slajdów',
+    previous: 'Poprzedni', next: 'Następny', grid: 'Siatka', print: 'PDF / Drukuj',
+    dark: 'Ciemny motyw', theme: 'Motyw', fullscreen: 'Pełny ekran', close: 'Zamknij',
+    of: 'z', all: 'Wszystkie slajdy', space: 'Spacja', slides: 'Slajdy', switchTo: 'Przełącz na angielski',
+  };
+
   document.body.insertAdjacentHTML('beforeend', `
-    <nav id="bottom-hud" class="font-mono text-xs" aria-label="Nawigacja prezentacji">
+    <nav id="bottom-hud" class="font-mono text-xs" aria-label="${ui.navigation}">
       <div id="top-progress-track" class="hud-progress" aria-hidden="true">
         <div id="top-progress-bar"></div>
       </div>
-      <a href="/slides/" aria-label="Powrót do katalogu prezentacji" title="Katalog prezentacji">↩<span> /slides</span></a>
-      <button id="open-list" aria-haspopup="dialog" aria-label="Spis slajdów" title="Spis slajdów (M)">☰<span> Spis slajdów</span></button>
+      <a href="/slides/" aria-label="${ui.catalogue}" title="${ui.catalogue}">↩<span> /slides</span></a>
+      <button id="open-list" aria-haspopup="dialog" aria-label="${ui.contents}" title="${ui.contents} (M)">☰<span> ${ui.contents}</span></button>
       <span id="hud-counter" aria-live="polite" aria-atomic="true"></span>
       <span id="hud-slide-title" class="font-sans truncate"></span>
-      <button id="btn-prev" aria-label="Poprzedni slajd">←<span> Poprzedni</span></button>
-      <button id="btn-next" aria-label="Następny slajd"><span>Następny </span>→</button>
-      <button id="open-grid" aria-haspopup="dialog" title="Siatka slajdów (G)">Siatka</button>
-      <button id="print-deck">PDF / Drukuj</button>
-      <button id="btn-theme" aria-pressed="false" aria-label="Ciemny motyw" title="Ciemny motyw (T)">◐<span> Motyw</span></button>
-      <button id="fullscreen" aria-label="Pełny ekran" title="Pełny ekran (F)">⛶</button>
+      <button id="btn-prev" aria-label="${en ? 'Previous slide' : 'Poprzedni slajd'}">←<span> ${ui.previous}</span></button>
+      <button id="btn-next" aria-label="${en ? 'Next slide' : 'Następny slajd'}"><span>${ui.next} </span>→</button>
+      <button id="open-grid" aria-haspopup="dialog" title="${ui.all} (G)">${ui.grid}</button>
+      <button id="print-deck">${ui.print}</button>
+      <button id="btn-theme" aria-pressed="false" aria-label="${ui.dark}" title="${ui.dark} (T)">◐<span> ${ui.theme}</span></button>
+      <button id="fullscreen" aria-label="${ui.fullscreen}" title="${ui.fullscreen} (F)">⛶</button>
     </nav>
     <dialog id="overview" aria-labelledby="overview-title">
       <header>
         <h2 id="overview-title" class="font-serif text-3xl"></h2>
-        <button id="close-overview" autofocus>Zamknij ×</button>
+        <button id="close-overview" autofocus>${ui.close} ×</button>
       </header>
       <div id="slide-links"></div>
-      <p class="text-xs text-muted font-mono">← / → / Spacja · Slajdy　 M · Spis　 G · Siatka　 T · Motyw　 F · Pełny ekran　 Esc · Zamknij</p>
+      <p class="text-xs text-muted font-mono">← / → / ${ui.space} · ${ui.slides}　 M · ${ui.contents}　 G · ${ui.grid}　 T · ${ui.theme}　 F · ${ui.fullscreen}　 Esc · ${ui.close}</p>
     </dialog>
   `);
 
   const byId = id => document.getElementById(id);
+  const otherLang = en ? 'pl' : 'en';
+  const alternate = document.querySelector(`link[rel="alternate"][hreflang="${otherLang}"]`);
+  const languageLink = document.createElement('a');
+  if (alternate) {
+    languageLink.id = 'switch-language';
+    languageLink.hreflang = otherLang;
+    languageLink.title = ui.switchTo;
+    languageLink.setAttribute('aria-label', ui.switchTo);
+    languageLink.textContent = otherLang.toUpperCase();
+    // Keep the switch local even when the canonical URLs point to production.
+    languageLink.href = en ? '../' : './en/';
+    byId('fullscreen').before(languageLink);
+  }
   const overview = byId('overview');
   const prev = byId('btn-prev');
   const next = byId('btn-next');
@@ -38,7 +64,7 @@
   let current = 0;
 
   slides.forEach((slide, i) => {
-    slide.setAttribute('aria-label', `${i + 1} z ${slides.length}. ${slide.dataset.title}`);
+    slide.setAttribute('aria-label', `${i + 1} ${ui.of} ${slides.length}. ${slide.dataset.title}`);
     const button = document.createElement('button');
     button.textContent = `${number(i + 1)} · ${slide.dataset.title}`;
     button.onclick = () => {
@@ -62,6 +88,7 @@
     byId('hud-slide-title').textContent = slide.dataset.title;
     byId('top-progress-bar').style.width = (index + 1) * 100 / slides.length + '%';
     const hash = '#slide-' + (index + 1);
+    if (alternate) languageLink.hash = hash;
     if (location.hash !== hash) history.replaceState(null, '', hash);
   }
 
@@ -74,7 +101,7 @@
 
   function openOverview(grid) {
     overview.classList.toggle('is-grid', grid);
-    byId('overview-title').textContent = grid ? 'Wszystkie slajdy' : 'Spis slajdów';
+    byId('overview-title').textContent = grid ? ui.all : ui.contents;
     const links = byId('slide-links').children;
     for (const link of links) link.removeAttribute('aria-current');
     links[current].setAttribute('aria-current', 'step');

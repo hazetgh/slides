@@ -5,6 +5,9 @@
 ## Published decks
 
 - [Od Organonu przez Calculemus! do maszyny uniwersalnej](https://zembrowski.net/slides/pierwszy-filozof-ai/) — Arystoteles, Leibniz i Turing u filozoficznych źródeł sztucznej inteligencji. Studencka Sesja Filozoficzna, WFCh UKSW, 16.11.2026. [Plakat PDF](https://zembrowski.net/slides/pierwszy-filozof-ai/plakat.pdf) · [Symulator maszyny Turinga](https://zembrowski.net/slides/pierwszy-filozof-ai/#slide-8)
+  - [Who Was the First Philosopher of Artificial Intelligence?](https://zembrowski.net/slides/pierwszy-filozof-ai/en/) — *Aristotle, Leibniz and Turing at the Philosophical Origins of AI* (English version, 11 slides). [Turing machine simulator](https://zembrowski.net/slides/pierwszy-filozof-ai/en/#slide-8)
+
+Przełącznik EN lub PL prowadzi do tego samego slajdu w drugim języku. Obie wersje korzystają z tych samych lokalnych stylów, fontów i skryptów. Do pracy offline skopiuj cały folder `pierwszy-filozof-ai/` wraz z podfolderem `en/`.
 
 Dawny adres `/slides/ssfhz/` przekierowuje do prezentacji. Bezpośrednie odnośniki do plakatu należy kierować do `/slides/pierwszy-filozof-ai/plakat.pdf`.
 

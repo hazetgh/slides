@@ -1,5 +1,31 @@
 // Interaktywny moduł sylogizmu Barbara na Slajdzie 3 (A - najszerszy, B - średni, C - najwęższy)
-const syllogismPresets = [
+const simEnglish = document.documentElement.lang === 'en';
+
+const englishSyllogisms = [
+  {
+    a: 'mortals', b: 'humans', c: 'Greeks',
+    p1: 'All <strong>humans</strong> are <strong>mortal</strong>.',
+    p2: 'All <strong class="text-accent">Greeks</strong> are <strong>human</strong>.',
+    conc: 'All <strong class="text-accent">Greeks</strong> are <strong>mortal</strong>.',
+    note: 'Every member of C belongs to B, and every member of B belongs to A.',
+  },
+  {
+    a: 'humans', b: 'Greeks', c: 'Athenians',
+    p1: 'All <strong>Greeks</strong> are <strong>human</strong>.',
+    p2: 'All <strong class="text-accent">Athenians</strong> are <strong>Greek</strong>.',
+    conc: 'All <strong class="text-accent">Athenians</strong> are <strong>human</strong>.',
+    note: 'The terms have changed. The middle term still connects the two premises.',
+  },
+  {
+    a: 'P', b: 'M', c: 'S',
+    p1: 'Every <strong>M</strong> is a <strong>P</strong>.',
+    p2: 'Every <strong class="text-accent">S</strong> is an <strong>M</strong>.',
+    conc: 'Every <strong class="text-accent">S</strong> is a <strong>P</strong>.',
+    note: 'S is the subject of the conclusion, P its predicate. The middle term M appears only in the premises.',
+  },
+];
+
+const syllogismPresets = simEnglish ? englishSyllogisms : [
   {
     a: 'śmiertelny',
     b: 'człowiek',
@@ -40,7 +66,9 @@ function updateSyllogism(presetIdx) {
   document.getElementById('syl-prem-1').innerHTML = item.p1;
   document.getElementById('syl-prem-2').innerHTML = item.p2;
   document.getElementById('syl-conc').innerHTML = item.conc;
-  document.getElementById('syl-scope-diagram').innerHTML = item.scope;
+  document.getElementById('syl-scope-diagram').innerHTML = simEnglish
+    ? `[A: ${item.a} ⊇ [B: ${item.b} ⊇ <strong class="text-accent">[C: ${item.c}]</strong>]]`
+    : item.scope;
   document.getElementById('syl-note').textContent = item.note;
 
   [0, 1, 2].forEach((i) => {
@@ -88,7 +116,7 @@ function renderSteppedDrum() {
       const widthPct = toothNum * 10;
       return `
         <div class="flex items-center gap-2 font-mono text-[10px]">
-          <span class="w-12 text-muted">Ząb #${toothNum}</span>
+          <span class="tooth-label text-muted">${simEnglish ? 'Tooth' : 'Ząb'} #${toothNum}</span>
           <div class="flex-1 bg-surface rounded h-2.5 overflow-hidden relative border border-hairline">
             <div
               class="h-full transition-all duration-300 ${
@@ -98,7 +126,7 @@ function renderSteppedDrum() {
             ></div>
           </div>
           <span class="w-20 text-right ${isEngaged ? 'text-accent font-semibold' : 'text-muted'}">
-            ${isEngaged ? '● zazębiony' : '○ mija kółko'}
+            ${isEngaged ? (simEnglish ? '● engaged' : '● zazębiony') : (simEnglish ? '○ clear' : '○ mija kółko')}
           </span>
         </div>
       `;
@@ -107,7 +135,9 @@ function renderSteppedDrum() {
 
   const gearLabel = document.getElementById('drum-gear-label');
   if (gearLabel) {
-    gearLabel.textContent = `Pozycja kółka: cyfra ${drumDigit} (zazębia ${drumDigit} z 9 zębów)`;
+    gearLabel.textContent = simEnglish
+      ? `Digit ${drumDigit} · ${drumDigit} of 9 teeth engaged`
+      : `Pozycja kółka: cyfra ${drumDigit} (zazębia ${drumDigit} z 9 zębów)`;
   }
 
   document.getElementById('drum-stat-digit').textContent = String(drumDigit);
@@ -146,7 +176,7 @@ function renderTuringTape() {
   if (!container) return;
   const program = [tmState, ...['0', '1'].map(bit => {
     const [, delta] = transitions[tmState][bit];
-    return `${bit}→${1 - Number(bit)},${delta < 0 ? 'L' : 'P'}`;
+    return `${bit}→${1 - Number(bit)},${delta < 0 ? 'L' : (simEnglish ? 'R' : 'P')}`;
   })];
   container.innerHTML = [...program, ...tapeData]
     .map((cell, idx) => {
@@ -161,7 +191,7 @@ function renderTuringTape() {
             ? 'border-accent bg-paper text-muted text-xs'
             : 'border-hairline bg-paper text-ink'
         }">
-          <span class="block text-[9px] text-muted mb-0.5">${isProgram ? 'KOD' : `D${dataIndex + 1}`}</span>
+          <span class="block text-[9px] text-muted mb-0.5">${isProgram ? (simEnglish ? 'CODE' : 'KOD') : `D${dataIndex + 1}`}</span>
           <span>${cell}</span>
           ${isHead ? '<span class="block text-[10px] text-accent mt-0.5">▲</span>' : '<span class="block text-[10px] opacity-0 mt-0.5">▲</span>'}
         </div>
@@ -179,9 +209,10 @@ const transitions = {
 function moveTuringHead(delta) {
   const target = headPos + delta;
   if (target < 0 || target >= tapeData.length) {
-    const edge = delta < 0 ? 'lewa' : 'prawa';
-    document.getElementById('tm-action-label').textContent =
-      `Stop — ${edge} granica danych. Przesuń głowicę ręcznie lub użyj resetu.`;
+    const edge = delta < 0 ? (simEnglish ? 'left' : 'lewa') : (simEnglish ? 'right' : 'prawa');
+    document.getElementById('tm-action-label').textContent = simEnglish
+      ? `Stopped at the ${edge} boundary. Move the head manually or reset.`
+      : `Stop — ${edge} granica danych. Przesuń głowicę ręcznie lub użyj resetu.`;
     return false;
   }
   headPos = target;
@@ -189,10 +220,13 @@ function moveTuringHead(delta) {
 }
 
 function displayTuringMove(delta, action) {
-  const direction = delta < 0 ? 'w lewo (←)' : 'w prawo (→)';
-  document.getElementById('tm-state-label').textContent =
-    `Stan ${tmState} · Krok #${stepCount} · Komórka D${headPos + 1}`;
-  document.getElementById('tm-action-label').textContent = `${action} · Ruch ${direction}`;
+  const direction = simEnglish
+    ? (delta < 0 ? 'Moved left (←)' : 'Moved right (→)')
+    : (delta < 0 ? 'Ruch w lewo (←)' : 'Ruch w prawo (→)');
+  document.getElementById('tm-state-label').textContent = simEnglish
+    ? `State ${tmState} · Step #${stepCount} · Cell D${headPos + 1}`
+    : `Stan ${tmState} · Krok #${stepCount} · Komórka D${headPos + 1}`;
+  document.getElementById('tm-action-label').textContent = `${action} · ${direction}`;
   renderTuringTape();
 }
 
@@ -204,11 +238,13 @@ function stepTuringProgram() {
   tapeData[origin] = bit === '1' ? '0' : '1';
   tmState = state;
   stepCount++;
-  displayTuringMove(delta, `Zapisano ${tapeData[origin]} w D${origin + 1}`);
+  displayTuringMove(delta, simEnglish
+    ? `Wrote ${tapeData[origin]} to D${origin + 1}`
+    : `Zapisano ${tapeData[origin]} w D${origin + 1}`);
 }
 
 function manualTuringMove(delta) {
-  if (moveTuringHead(delta)) displayTuringMove(delta, 'Sterowanie ręczne');
+  if (moveTuringHead(delta)) displayTuringMove(delta, simEnglish ? 'Manual control' : 'Sterowanie ręczne');
 }
 
 // Ręczna zmiana bitu pod głowicą
@@ -216,7 +252,7 @@ function flipTuringBit() {
   const currentVal = tapeData[headPos];
   const inverted = currentVal === '1' ? '0' : '1';
   tapeData[headPos] = inverted;
-  document.getElementById('tm-action-label').textContent = `Nadpisano komórkę D${headPos + 1}: '${currentVal}' → '${inverted}'`;
+  document.getElementById('tm-action-label').textContent = `${simEnglish ? 'Updated cell' : 'Nadpisano komórkę'} D${headPos + 1}: '${currentVal}' → '${inverted}'`;
   renderTuringTape();
 }
 
@@ -225,8 +261,10 @@ function resetTuringMachine() {
   headPos = 1;
   tmState = 'q₀';
   stepCount = 0;
-  document.getElementById('tm-state-label').textContent = 'Stan q₀ · Komórka D2';
-  document.getElementById('tm-action-label').textContent = 'Gotowa do ruchu w lewo (←) lub w prawo (→)';
+  document.getElementById('tm-state-label').textContent = simEnglish ? 'State q₀ · Cell D2' : 'Stan q₀ · Komórka D2';
+  document.getElementById('tm-action-label').textContent = simEnglish
+    ? 'Ready to move left (←) or right (→)'
+    : 'Gotowa do ruchu w lewo (←) lub w prawo (→)';
   renderTuringTape();
 }
 
@@ -242,17 +280,26 @@ function setImitationMode(mode) {
 
   btnHuman.setAttribute('aria-pressed', String(mode === 'human'));
   btnMachine.setAttribute('aria-pressed', String(mode === 'machine'));
-  if (mode === 'human') {
-    btnHuman.className = 'px-3 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition';
-    btnMachine.className = 'px-3 py-2 text-xs font-mono border border-hairline bg-paper text-ink rounded transition';
+  const selected = 'px-3 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition';
+  const idle = 'px-3 py-2 text-xs font-mono border border-hairline bg-paper text-ink rounded transition';
+  btnHuman.className = mode === 'human' ? selected : idle;
+  btnMachine.className = mode === 'machine' ? selected : idle;
+  if (simEnglish) {
+    const human = mode === 'human';
+    actorA.textContent = human ? 'Man (A)' : 'Machine (A)';
+    goalA.textContent = human ? 'Aim to mislead C' : 'Convince C that you are human';
+    actorB.textContent = human ? 'Woman (B)' : 'Human (B)';
+    goalB.textContent = 'Help C identify the players';
+    judgeQ.textContent = human
+      ? 'Which correspondent is the man and which is the woman? Decide from their written replies.'
+      : 'One correspondent is a machine. Which one? Decide from their written replies.';
+  } else if (mode === 'human') {
     actorA.textContent = 'Mężczyzna (A)';
     goalA.textContent = 'Cel: zmylić Sędziego C';
     actorB.textContent = 'Kobieta (B)';
     goalB.textContent = 'Cel: pomóc Sędziemu C';
     judgeQ.textContent = 'Rozstrzyga na podstawie rozmowy tekstowej: który z graczy to Mężczyzna (A), a który to Kobieta (B)?';
   } else {
-    btnMachine.className = 'px-3 py-2 text-xs font-mono border border-accent bg-accent text-white rounded transition';
-    btnHuman.className = 'px-3 py-2 text-xs font-mono border border-hairline bg-paper text-ink rounded transition';
     actorA.textContent = 'Maszyna (A)';
     goalA.textContent = 'Cel: przekonać Sędziego C, że jest człowiekiem';
     actorB.textContent = 'Człowiek (B)';

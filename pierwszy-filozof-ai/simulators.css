@@ -22,6 +22,7 @@
 }
 
 .idle-tooth { background: var(--border-hairline); }
+.tooth-label { width: 9ch; white-space: nowrap; }
 #drum-teeth-container .text-right { width: 13ch; white-space: nowrap; }
 #drum-gear-label { margin-left: .6rem; text-align: right; }
 #turing-tape-container { gap: .2rem; }
